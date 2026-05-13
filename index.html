@@ -1,0 +1,2867 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>滴爱歪·Hand in House — 数智化体验升级与运营优化 · 步步为赢数智咨询团队</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400&family=Manrope:wght@300;400;500;600;700;800&family=Noto+Serif+SC:wght@400;500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1a1625;
+  --ink-soft:#3a3550;
+  --paper:#faf6ef;
+  --paper-warm:#f4ede0;
+  --paper-deep:#ebe2cf;
+  --line:#2a2438;
+  --hairline:rgba(26,22,37,.12);
+  --purple:#5b4cdb;
+  --purple-deep:#3d2f9e;
+  --purple-soft:#ebe7ff;
+  --orange:#ee5a24;
+  --orange-soft:#fde4d8;
+  --green:#2d7a4f;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC",serif;
+  --display:"Fraunces",var(--serif);
+  --sans:"Noto Sans SC","PingFang SC",-apple-system,sans-serif;
+  --body:"Manrope",var(--sans);
+  --mono:"JetBrains Mono",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{
+  font-family:var(--body);
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+/* Subtle paper texture */
+body::before{
+  content:"";
+  position:fixed;inset:0;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(91,76,219,.03) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(238,90,36,.03) 0%, transparent 50%);
+  pointer-events:none;
+  z-index:0;
+}
+body::after{
+  content:"";
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 0 0.15 0 0 0 0.04 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  pointer-events:none;
+  z-index:1;
+  mix-blend-mode:multiply;
+  opacity:.5;
+}
+main{position:relative;z-index:2}
+.serif{font-family:var(--display)}
+.cjk-serif{font-family:var(--serif)}
+
+/* Side rail */
+.rail{
+  position:fixed;top:50%;right:32px;transform:translateY(-50%);
+  z-index:50;
+  display:flex;flex-direction:column;gap:14px;
+  writing-mode:vertical-rl;
+}
+.rail a{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  opacity:.4;
+  text-decoration:none;
+  transition:opacity .3s,color .3s;
+  padding:8px 0;
+  border-right:1px solid transparent;
+}
+.rail a:hover,.rail a.active{opacity:1;color:var(--purple);border-right-color:var(--purple);padding-right:10px}
+
+/* Top bar */
+.topbar{
+  position:fixed;top:0;left:0;right:0;
+  z-index:60;
+  padding:18px 36px;
+  display:flex;justify-content:space-between;align-items:center;
+  background:linear-gradient(180deg,rgba(250,246,239,.95),rgba(250,246,239,.7) 70%,transparent);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+}
+.topbar-left{display:flex;align-items:baseline;gap:14px}
+.topbar-logo{
+  font-family:var(--display);font-weight:700;font-style:italic;
+  font-size:18px;letter-spacing:-.02em;color:var(--ink);
+}
+.topbar-meta{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--ink-soft);opacity:.6}
+.topbar-right{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--ink-soft)}
+.progress-bar{
+  position:fixed;top:0;left:0;height:2px;
+  background:var(--purple);
+  z-index:61;
+  width:0%;
+  transition:width .1s linear;
+}
+
+/* ============ HERO ============ */
+.hero{
+  min-height:100vh;
+  padding:160px 64px 80px;
+  position:relative;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.hero-meta-row{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--ink-soft);text-transform:uppercase}
+.hero-title{
+  font-family:var(--serif);
+  font-weight:900;
+  font-size:clamp(56px,9vw,148px);
+  line-height:.95;
+  letter-spacing:-.025em;
+  margin:60px 0 40px;
+  color:var(--ink);
+}
+.hero-title em{
+  font-family:var(--display);
+  font-style:italic;
+  font-weight:500;
+  color:var(--purple);
+}
+.hero-title .accent{color:var(--orange)}
+.hero-sub{
+  max-width:680px;
+  font-size:18px;line-height:1.7;
+  color:var(--ink-soft);
+  margin-bottom:40px;
+}
+.hero-sub .lead{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--ink)}
+.hero-bottom{
+  display:grid;grid-template-columns:1fr 1fr 1fr 1fr;
+  gap:40px;
+  padding-top:32px;
+  border-top:1px solid var(--hairline);
+}
+.hero-stat .num{
+  font-family:var(--display);font-weight:600;
+  font-size:48px;letter-spacing:-.03em;line-height:1;
+  color:var(--ink);
+}
+.hero-stat .num .pct{font-size:24px;color:var(--ink-soft);margin-left:4px}
+.hero-stat .num.purple{color:var(--purple)}
+.hero-stat .num.orange{color:var(--orange)}
+.hero-stat .lbl{
+  font-family:var(--mono);font-size:10px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--ink-soft);
+  margin-top:10px;
+}
+
+/* Hero decorative SVG bead motif */
+.hero-bead{
+  position:absolute;
+  top:140px;right:80px;
+  width:280px;height:280px;
+  opacity:.9;
+  z-index:0;
+}
+.hero-arrow{
+  position:absolute;
+  bottom:24px;left:50%;transform:translateX(-50%);
+  font-family:var(--mono);font-size:10px;letter-spacing:.3em;
+  color:var(--ink-soft);opacity:.6;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  animation:bounce 2.4s ease-in-out infinite;
+}
+@keyframes bounce{
+  0%,100%{transform:translate(-50%,0)}
+  50%{transform:translate(-50%,8px)}
+}
+
+/* ============ SECTION COMMON ============ */
+section{
+  padding:120px 64px;
+  position:relative;
+}
+.section-num{
+  font-family:var(--mono);font-size:11px;letter-spacing:.3em;
+  color:var(--ink-soft);text-transform:uppercase;
+  margin-bottom:24px;display:flex;align-items:center;gap:14px;
+}
+.section-num::before{
+  content:"";width:40px;height:1px;background:var(--ink-soft);
+}
+.section-title{
+  font-family:var(--serif);font-weight:700;
+  font-size:clamp(40px,5.5vw,72px);
+  line-height:1.05;letter-spacing:-.02em;
+  margin-bottom:24px;color:var(--ink);
+  max-width:900px;
+}
+.section-title em{font-family:var(--display);font-style:italic;font-weight:500;color:var(--purple)}
+.section-title .orange{color:var(--orange);font-style:normal}
+.section-lead{
+  font-family:var(--display);font-style:italic;
+  font-size:22px;line-height:1.6;
+  color:var(--ink-soft);
+  max-width:680px;
+  margin-bottom:64px;
+}
+.cjk-lead{font-family:var(--serif);font-style:normal}
+
+/* ============ EXEC SUMMARY ============ */
+.exec{
+  background:var(--ink);
+  color:var(--paper);
+  padding:120px 64px;
+  position:relative;
+}
+.exec .section-num{color:rgba(250,246,239,.5)}
+.exec .section-num::before{background:rgba(250,246,239,.4)}
+.exec .section-title{color:var(--paper)}
+.exec .section-lead{color:rgba(250,246,239,.7)}
+.exec-grid{
+  display:grid;grid-template-columns:repeat(12,1fr);gap:32px;
+  margin-top:40px;
+}
+.exec-card{
+  grid-column:span 3;
+  padding:28px 24px;
+  background:rgba(250,246,239,.04);
+  border:1px solid rgba(250,246,239,.1);
+  position:relative;
+  overflow:hidden;
+}
+.exec-card .tag{
+  font-family:var(--mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--orange);
+  margin-bottom:14px;
+}
+.exec-card .v{
+  font-family:var(--display);font-weight:600;
+  font-size:54px;line-height:1;letter-spacing:-.03em;
+  color:var(--paper);margin-bottom:10px;
+}
+.exec-card .v .unit{font-size:18px;color:rgba(250,246,239,.5);margin-left:6px}
+.exec-card .d{
+  font-size:13px;line-height:1.6;color:rgba(250,246,239,.65);
+}
+.exec-quote{
+  grid-column:span 12;
+  font-family:var(--serif);font-weight:500;
+  font-size:clamp(28px,3.4vw,42px);line-height:1.4;
+  letter-spacing:-.01em;
+  margin-top:40px;
+  max-width:1100px;
+}
+.exec-quote em{font-family:var(--display);font-style:italic;color:var(--orange)}
+.exec-quote .underline{
+  background:linear-gradient(180deg,transparent 60%,rgba(238,90,36,.4) 60%);
+  padding:0 4px;
+}
+
+/* ============ BACKGROUND ============ */
+.bg-grid{
+  display:grid;grid-template-columns:5fr 7fr;gap:80px;align-items:start;
+}
+.bg-card{
+  background:var(--paper-warm);
+  padding:36px 32px;
+  border:1px solid var(--hairline);
+}
+.bg-card h4{
+  font-family:var(--mono);font-size:10px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--ink-soft);
+  margin-bottom:14px;
+}
+.bg-card .big{
+  font-family:var(--display);font-weight:500;font-style:italic;
+  font-size:34px;line-height:1.3;
+  margin-bottom:18px;color:var(--ink);
+}
+.bg-card .big .cjk{font-family:var(--serif);font-style:normal;font-weight:600}
+.bg-card p{font-size:14.5px;line-height:1.75;color:var(--ink-soft)}
+
+.bg-stack{display:flex;flex-direction:column;gap:18px}
+.bg-row{
+  display:flex;align-items:baseline;gap:18px;
+  padding:18px 0;border-bottom:1px dashed var(--hairline);
+}
+.bg-row .label{
+  font-family:var(--mono);font-size:10px;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--ink-soft);
+  min-width:140px;
+}
+.bg-row .val{
+  font-family:var(--serif);font-weight:500;font-size:18px;
+  color:var(--ink);flex:1;
+}
+.bg-row .val .em{color:var(--purple)}
+
+.flow-old{
+  margin-top:60px;
+  padding:40px;
+  background:linear-gradient(135deg,#fff4ec 0%,#fde9d6 100%);
+  border-left:3px solid var(--orange);
+}
+.flow-old h4{
+  font-family:var(--serif);font-weight:700;font-size:22px;color:var(--ink);
+  margin-bottom:8px;
+}
+.flow-old .sub{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);margin-bottom:24px}
+.flow-steps{
+  display:flex;flex-wrap:wrap;gap:0;align-items:center;
+  margin-top:20px;
+}
+.flow-step{
+  background:#fff;
+  padding:10px 18px;border:1px solid var(--ink-soft);
+  font-size:13px;font-weight:500;color:var(--ink);
+  position:relative;
+}
+.flow-step.pain{background:var(--orange);color:#fff;border-color:var(--orange)}
+.flow-arrow{padding:0 10px;color:var(--ink-soft);font-size:14px}
+
+/* ============ RESEARCH ============ */
+.research{background:var(--paper-warm)}
+.method-grid{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:18px;
+  margin-bottom:80px;
+}
+.method-card{
+  padding:22px 20px;background:var(--paper);border:1px solid var(--hairline);
+  position:relative;min-height:170px;
+  display:flex;flex-direction:column;
+}
+.method-card .icon{
+  font-family:var(--display);font-style:italic;font-weight:500;
+  font-size:36px;color:var(--purple);
+  line-height:1;margin-bottom:14px;
+}
+.method-card h5{
+  font-family:var(--serif);font-weight:600;font-size:16px;
+  margin-bottom:8px;color:var(--ink);
+}
+.method-card p{font-size:12.5px;color:var(--ink-soft);line-height:1.6;flex:1}
+
+/* Platform data */
+.platform-section{margin-bottom:64px}
+.platform-head{
+  display:flex;align-items:baseline;justify-content:space-between;
+  padding-bottom:18px;border-bottom:2px solid var(--ink);
+  margin-bottom:32px;
+}
+.platform-head h3{
+  font-family:var(--serif);font-weight:700;font-size:34px;
+  letter-spacing:-.01em;
+}
+.platform-head .meta{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--ink-soft);text-transform:uppercase}
+
+.platform-data{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:24px;
+}
+.platform-stat{padding:24px 0;border-top:1px solid var(--ink)}
+.platform-stat .v{
+  font-family:var(--display);font-weight:600;font-size:42px;
+  line-height:1;letter-spacing:-.02em;
+  color:var(--ink);
+}
+.platform-stat .v .small{font-size:18px;color:var(--ink-soft)}
+.platform-stat .l{
+  font-family:var(--mono);font-size:10px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--ink-soft);
+  margin-top:8px;
+}
+.platform-insight{
+  background:var(--paper);
+  padding:24px 28px;
+  border-left:3px solid var(--purple);
+  font-size:14.5px;line-height:1.75;color:var(--ink-soft);
+}
+.platform-insight strong{color:var(--ink);font-weight:600}
+.platform-insight .hl{color:var(--purple)}
+
+.topic-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.topic-pill{
+  font-family:var(--mono);font-size:11px;
+  padding:6px 14px;background:var(--ink);color:var(--paper);
+  border-radius:20px;
+}
+.topic-pill .num{color:var(--orange);margin-left:6px}
+.topic-pill.alt{background:var(--purple)}
+.topic-pill.alt .num{color:#fde4d8}
+
+/* Field research */
+.field-section{margin-top:80px}
+.field-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:32px;
+  margin-bottom:40px;
+}
+.field-block{
+  padding:32px;background:var(--paper);border:1px solid var(--hairline);
+}
+.field-block-head{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:24px;
+}
+.field-block h4{
+  font-family:var(--serif);font-weight:700;font-size:22px;color:var(--ink);
+}
+.field-block .badge{
+  font-family:var(--mono);font-size:10px;letter-spacing:.15em;
+  text-transform:uppercase;padding:4px 10px;
+  background:var(--purple-soft);color:var(--purple-deep);
+}
+.field-block .badge.warm{background:var(--orange-soft);color:var(--orange)}
+.field-row{
+  display:flex;justify-content:space-between;align-items:baseline;
+  padding:14px 0;border-bottom:1px dotted var(--hairline);
+}
+.field-row:last-child{border:none}
+.field-row .k{font-size:13px;color:var(--ink-soft)}
+.field-row .v{font-family:var(--serif);font-weight:600;font-size:20px}
+.field-row .v .pct{color:var(--orange);font-size:18px}
+
+/* Comparison bar */
+.bar-compare{margin-top:32px}
+.bar-compare h5{
+  font-family:var(--mono);font-size:10px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--ink-soft);
+  margin-bottom:14px;
+}
+.bar-row{
+  display:flex;align-items:center;gap:14px;margin-bottom:14px;
+}
+.bar-row .name{
+  font-size:13px;color:var(--ink);min-width:110px;font-weight:500;
+}
+.bar-bg{flex:1;height:22px;background:rgba(26,22,37,.06);position:relative;border-radius:2px}
+.bar-fill{height:100%;background:var(--purple);border-radius:2px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;color:#fff;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.05em}
+.bar-fill.orange{background:var(--orange)}
+.bar-fill.green{background:var(--green)}
+
+/* Persona */
+.persona{
+  margin-top:64px;
+  padding:48px;
+  background:linear-gradient(135deg,var(--ink) 0%,#2c2545 100%);
+  color:var(--paper);
+  position:relative;overflow:hidden;
+}
+.persona-head{
+  display:flex;justify-content:space-between;align-items:baseline;
+  border-bottom:1px solid rgba(250,246,239,.2);padding-bottom:20px;margin-bottom:32px;
+}
+.persona-head h4{font-family:var(--serif);font-weight:700;font-size:28px}
+.persona-head .mono{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:rgba(250,246,239,.5);text-transform:uppercase}
+.persona-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-bottom:32px}
+.persona-attr h5{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);margin-bottom:10px}
+.persona-attr p{font-family:var(--serif);font-size:18px;line-height:1.5;color:var(--paper)}
+.persona-scene{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.persona-scene span{padding:6px 14px;background:rgba(250,246,239,.08);border:1px solid rgba(250,246,239,.15);font-size:12px;border-radius:18px}
+
+/* ============ PAIN DIAGNOSIS - SDEC ============ */
+.sdec-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+  margin-top:40px;
+  border:1px solid var(--ink);
+}
+.sdec-cell{
+  padding:36px 32px;border-right:1px solid var(--ink);
+  min-height:340px;display:flex;flex-direction:column;
+  position:relative;
+}
+.sdec-cell:last-child{border-right:none}
+.sdec-cell .letter{
+  font-family:var(--display);font-weight:900;font-style:italic;
+  font-size:88px;line-height:1;
+  color:var(--ink);opacity:.1;
+  position:absolute;top:20px;right:24px;
+}
+.sdec-cell .tag{
+  font-family:var(--mono);font-size:10px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--purple);
+  margin-bottom:14px;
+}
+.sdec-cell h4{
+  font-family:var(--serif);font-weight:700;font-size:24px;
+  margin-bottom:16px;color:var(--ink);
+}
+.sdec-cell ul{list-style:none;padding:0;margin-top:auto}
+.sdec-cell li{
+  font-size:13.5px;line-height:1.7;color:var(--ink-soft);
+  padding:6px 0;
+  position:relative;padding-left:14px;
+}
+.sdec-cell li::before{content:"·";position:absolute;left:0;color:var(--orange);font-weight:700}
+
+/* Pain quantification chart */
+.pain-quant{
+  margin-top:72px;
+  padding:48px;
+  background:var(--ink);color:var(--paper);
+}
+.pain-quant h3{
+  font-family:var(--serif);font-weight:700;font-size:32px;margin-bottom:8px;
+}
+.pain-quant .sub{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:rgba(250,246,239,.5);text-transform:uppercase;margin-bottom:36px}
+
+.pain-bars{display:flex;flex-direction:column;gap:24px}
+.pain-bar-row{display:grid;grid-template-columns:240px 1fr 100px;gap:24px;align-items:center}
+.pain-bar-row .name{font-family:var(--serif);font-weight:500;font-size:17px}
+.pain-bar-bg{height:36px;background:rgba(250,246,239,.08);position:relative;border-radius:2px;overflow:hidden}
+.pain-bar-fill{height:100%;background:linear-gradient(90deg,var(--orange),#ff8854);display:flex;align-items:center;padding:0 14px;color:#fff;font-family:var(--mono);font-size:12px;font-weight:600}
+.pain-bar-row .val{font-family:var(--display);font-weight:600;font-size:28px;color:var(--orange);text-align:right}
+
+/* ============ SMART ============ */
+.smart{background:var(--paper-deep)}
+.smart-statement{
+  font-family:var(--serif);font-weight:500;
+  font-size:clamp(24px,2.8vw,34px);line-height:1.5;
+  letter-spacing:-.005em;
+  max-width:1200px;
+  margin-bottom:64px;
+  color:var(--ink);
+}
+.smart-statement .h{
+  background:linear-gradient(180deg,transparent 65%,rgba(91,76,219,.25) 65%);
+  padding:0 4px;font-weight:700;
+}
+.smart-statement .target{color:var(--purple);font-weight:700}
+
+.smart-letters{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:24px;
+}
+.smart-letter{
+  padding:28px 24px;background:var(--paper);
+  border-bottom:3px solid var(--purple);
+  position:relative;
+}
+.smart-letter .big{
+  font-family:var(--display);font-weight:900;font-style:italic;
+  font-size:54px;line-height:1;color:var(--purple);
+  margin-bottom:14px;
+}
+.smart-letter .word{
+  font-family:var(--mono);font-size:11px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--ink-soft);margin-bottom:10px;
+}
+.smart-letter p{font-size:13.5px;line-height:1.65;color:var(--ink)}
+
+/* Target metrics */
+.targets{
+  margin-top:64px;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:0;
+  border-top:1px solid var(--ink);
+  border-bottom:1px solid var(--ink);
+}
+.target-col{
+  padding:36px 32px;border-right:1px solid var(--hairline);
+  display:flex;flex-direction:column;gap:16px;
+}
+.target-col:last-child{border-right:none}
+.target-col h6{
+  font-family:var(--mono);font-size:10px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--ink-soft);
+}
+.target-flow{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.target-from{
+  font-family:var(--display);font-weight:500;
+  font-size:38px;color:var(--ink-soft);
+  text-decoration:line-through;
+  text-decoration-thickness:1px;
+}
+.target-arrow{font-family:var(--mono);color:var(--orange);font-size:18px}
+.target-to{
+  font-family:var(--display);font-weight:700;
+  font-size:48px;color:var(--purple);letter-spacing:-.02em;
+}
+.target-col .note{font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+
+/* ============ SOLUTION ============ */
+.solution{background:var(--ink);color:var(--paper);padding:120px 64px}
+.solution .section-num{color:rgba(250,246,239,.5)}
+.solution .section-num::before{background:rgba(250,246,239,.4)}
+.solution .section-title{color:var(--paper)}
+.solution .section-title em{color:#9d8fff}
+.solution .section-lead{color:rgba(250,246,239,.7)}
+
+/* Workflow diagram */
+.workflow{
+  margin-top:48px;
+  padding:48px;
+  background:rgba(250,246,239,.04);
+  border:1px solid rgba(250,246,239,.1);
+}
+.workflow-head{
+  display:flex;justify-content:space-between;align-items:baseline;margin-bottom:32px;
+}
+.workflow-head h3{font-family:var(--serif);font-weight:700;font-size:28px}
+.workflow-head .meta{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:rgba(250,246,239,.5);text-transform:uppercase}
+
+.workflow-diagram{
+  display:grid;grid-template-columns:1fr 60px 1.5fr 60px 1fr;gap:0;
+  align-items:center;
+  margin-bottom:24px;
+}
+.wf-node{
+  padding:24px 20px;
+  background:rgba(250,246,239,.06);
+  border:1px solid rgba(250,246,239,.18);
+  border-radius:4px;
+  text-align:center;
+  position:relative;
+}
+.wf-node.center{
+  background:linear-gradient(135deg,var(--purple) 0%,var(--purple-deep) 100%);
+  border-color:var(--purple);
+  padding:32px 24px;
+}
+.wf-node .icon{
+  font-family:var(--display);font-style:italic;font-weight:600;
+  font-size:30px;color:var(--orange);
+  margin-bottom:12px;
+}
+.wf-node.center .icon{color:#fde4d8}
+.wf-node h5{
+  font-family:var(--serif);font-weight:600;font-size:17px;
+  color:var(--paper);margin-bottom:8px;
+}
+.wf-node p{font-size:12.5px;color:rgba(250,246,239,.65);line-height:1.6}
+.wf-node.center p{color:rgba(255,255,255,.85)}
+.wf-arrow{
+  text-align:center;
+  font-family:var(--mono);color:var(--orange);font-size:24px;font-weight:600;
+}
+.wf-arrow span{display:block;font-size:9px;letter-spacing:.2em;color:rgba(250,246,239,.5);margin-top:4px;text-transform:uppercase}
+
+.workflow-footer{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
+  margin-top:32px;
+  padding-top:24px;
+  border-top:1px solid rgba(250,246,239,.1);
+}
+.wf-feat{display:flex;align-items:flex-start;gap:14px}
+.wf-feat .dot{
+  width:10px;height:10px;border-radius:50%;background:var(--orange);
+  margin-top:6px;flex-shrink:0;
+}
+.wf-feat h6{font-family:var(--serif);font-weight:600;font-size:15px;color:var(--paper);margin-bottom:4px}
+.wf-feat p{font-size:12.5px;color:rgba(250,246,239,.65);line-height:1.55}
+
+/* Function modules - C-end and B-end */
+.modules{margin-top:80px}
+.modules-tabs{
+  display:flex;gap:0;margin-bottom:0;
+  border-bottom:1px solid rgba(250,246,239,.2);
+}
+.modules-tab{
+  padding:18px 32px;
+  font-family:var(--serif);font-weight:600;font-size:18px;
+  color:rgba(250,246,239,.4);
+  cursor:default;
+  position:relative;
+}
+.modules-tab.active{color:var(--paper)}
+.modules-tab.active::after{
+  content:"";position:absolute;bottom:-1px;left:0;right:0;
+  height:2px;background:var(--orange);
+}
+.modules-tab .small{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;display:block;color:rgba(250,246,239,.4);margin-bottom:4px}
+.modules-tab.active .small{color:var(--orange)}
+
+.modules-content{
+  display:grid;grid-template-columns:1fr 1fr;gap:48px;
+  margin-top:48px;
+}
+.module-side h3{
+  font-family:var(--serif);font-weight:700;font-size:22px;
+  color:var(--paper);margin-bottom:24px;
+  display:flex;align-items:baseline;gap:14px;
+}
+.module-side h3 .num{font-family:var(--mono);font-size:11px;color:var(--orange);letter-spacing:.2em}
+.module-item{
+  padding:22px 0;border-bottom:1px solid rgba(250,246,239,.1);
+}
+.module-item:last-child{border-bottom:none}
+.module-item h4{
+  font-family:var(--serif);font-weight:600;font-size:17px;
+  color:var(--paper);margin-bottom:8px;
+  display:flex;align-items:center;gap:10px;
+}
+.module-item h4 .tag{
+  font-family:var(--mono);font-size:9px;letter-spacing:.15em;
+  text-transform:uppercase;padding:2px 8px;
+  background:rgba(255,107,53,.15);color:var(--orange);
+  border:1px solid rgba(255,107,53,.4);
+  border-radius:2px;font-weight:500;
+}
+.module-item h4 .tag.b{background:rgba(157,143,255,.15);color:#9d8fff;border-color:rgba(157,143,255,.4)}
+.module-item p{font-size:13px;color:rgba(250,246,239,.7);line-height:1.65}
+.module-item ul{list-style:none;padding:0;margin-top:10px}
+.module-item li{
+  font-size:12.5px;color:rgba(250,246,239,.6);line-height:1.7;
+  padding-left:14px;position:relative;
+}
+.module-item li::before{content:"›";position:absolute;left:0;color:var(--orange)}
+
+/* Dashboard preview */
+.dashboard-preview{
+  margin-top:80px;
+  padding:48px;background:rgba(250,246,239,.04);border:1px solid rgba(250,246,239,.1);
+}
+.dashboard-preview h3{
+  font-family:var(--serif);font-weight:700;font-size:28px;
+  margin-bottom:32px;color:var(--paper);
+}
+.dim-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.dim-card{
+  padding:28px 24px;background:rgba(250,246,239,.04);
+  border:1px solid rgba(250,246,239,.12);
+  position:relative;
+}
+.dim-card .num{
+  position:absolute;top:14px;right:18px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:rgba(250,246,239,.4);
+}
+.dim-card h5{
+  font-family:var(--serif);font-weight:600;font-size:20px;
+  color:var(--paper);margin-bottom:14px;
+}
+.dim-card .chart{
+  height:80px;margin:18px 0;
+  display:flex;align-items:flex-end;gap:6px;
+}
+.dim-card .chart.line{align-items:center}
+.dim-card .bar{
+  flex:1;background:linear-gradient(180deg,var(--orange),rgba(238,90,36,.4));
+  border-radius:2px 2px 0 0;
+}
+.dim-card .chart-svg{width:100%;height:100%}
+.dim-card p{font-size:12.5px;color:rgba(250,246,239,.65);line-height:1.65}
+.dim-card .why{
+  margin-top:14px;padding-top:14px;border-top:1px dashed rgba(250,246,239,.15);
+  font-family:var(--serif);font-style:italic;font-size:13px;color:rgba(250,246,239,.8);
+}
+
+/* ============ MVP DEMO ============ */
+.mvp{padding:120px 64px;background:var(--paper-warm)}
+.mvp-cta{
+  margin-top:40px;padding:48px;
+  background:linear-gradient(135deg,var(--purple) 0%,var(--purple-deep) 100%);
+  color:#fff;
+  display:flex;justify-content:space-between;align-items:center;
+  gap:48px;
+  position:relative;overflow:hidden;
+}
+.mvp-cta::before{
+  content:"";position:absolute;top:-50%;right:-10%;width:400px;height:400px;
+  background:radial-gradient(circle,rgba(255,255,255,.1) 0%,transparent 70%);
+  border-radius:50%;
+}
+.mvp-cta-text{flex:1;position:relative;z-index:1}
+.mvp-cta-text .pre{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:14px}
+.mvp-cta-text h3{
+  font-family:var(--serif);font-weight:700;font-size:38px;line-height:1.2;margin-bottom:14px;letter-spacing:-.01em;
+}
+.mvp-cta-text p{font-size:15px;color:rgba(255,255,255,.85);line-height:1.7;max-width:480px}
+.mvp-cta-btn{
+  font-family:var(--mono);font-size:11px;letter-spacing:.2em;
+  padding:18px 32px;background:var(--orange);color:#fff;
+  text-decoration:none;text-transform:uppercase;font-weight:600;
+  display:inline-flex;align-items:center;gap:14px;
+  position:relative;z-index:1;
+  transition:transform .2s;
+}
+.mvp-cta-btn:hover{transform:translateX(-4px)}
+.mvp-cta-btn .arrow{font-family:var(--display);font-size:22px}
+
+/* Phone mockups */
+.mvp-screens{
+  margin-top:64px;
+  display:grid;grid-template-columns:repeat(2,1fr);gap:48px;
+}
+.mvp-screen{
+  background:var(--paper);
+  padding:32px;
+  border:1px solid var(--hairline);
+}
+.mvp-screen-head{
+  display:flex;justify-content:space-between;align-items:baseline;
+  margin-bottom:24px;padding-bottom:18px;border-bottom:1px solid var(--hairline);
+}
+.mvp-screen-head h4{font-family:var(--serif);font-weight:700;font-size:22px;color:var(--ink)}
+.mvp-screen-head .badge{
+  font-family:var(--mono);font-size:10px;letter-spacing:.15em;
+  padding:4px 12px;background:var(--orange);color:#fff;text-transform:uppercase;
+}
+.mvp-screen-head .badge.b{background:var(--purple)}
+
+.phone{
+  width:280px;margin:0 auto;
+  background:#1a1625;
+  border-radius:32px;padding:8px;
+  box-shadow:0 30px 60px -20px rgba(26,22,37,.4),0 12px 24px -10px rgba(26,22,37,.3);
+  position:relative;
+}
+.phone-screen{
+  background:#fff;
+  border-radius:24px;
+  overflow:hidden;
+  position:relative;
+  height:560px; /* fixed equal height for both phones */
+}
+.phone-notch{
+  width:80px;height:18px;background:#1a1625;
+  position:absolute;top:0;left:50%;transform:translateX(-50%);
+  border-radius:0 0 14px 14px;z-index:10;
+}
+.phone-scroll{
+  position:absolute;inset:0;
+  overflow-y:auto;
+  -ms-overflow-style:none;
+  scrollbar-width:none;
+  padding-top:18px; /* clear notch */
+}
+.phone-scroll::-webkit-scrollbar{display:none}
+/* subtle bottom fade hint that there's more content */
+.phone-screen::after{
+  content:"";
+  position:absolute;left:8px;right:8px;bottom:0;height:30px;
+  background:linear-gradient(0deg,rgba(255,255,255,.95) 10%,transparent 100%);
+  pointer-events:none;
+  z-index:6;
+  border-radius:0 0 20px 20px;
+}
+.phone-hint{
+  text-align:center;
+  font-family:var(--mono);font-size:10px;letter-spacing:.2em;
+  color:var(--ink-soft);opacity:.55;
+  margin-top:14px;text-transform:uppercase;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.phone-hint .dot{width:4px;height:4px;border-radius:50%;background:var(--ink-soft);animation:hintPulse 1.6s ease infinite}
+.phone-hint .dot:nth-child(2){animation-delay:.2s}
+.phone-hint .dot:nth-child(3){animation-delay:.4s}
+@keyframes hintPulse{0%,100%{opacity:.3}50%{opacity:1}}
+
+/* ====== Merchant value cards ====== */
+.merchant-value{
+  margin-top:48px;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:0;
+  border:1px solid var(--ink);
+  background:var(--paper);
+}
+.mv-card{
+  padding:36px 32px;
+  border-right:1px solid var(--hairline);
+  border-bottom:1px solid var(--hairline);
+  display:flex;flex-direction:column;gap:14px;
+  position:relative;
+  transition:background .3s;
+}
+.mv-card:hover{background:var(--paper-warm)}
+.mv-card:nth-child(3n){border-right:none}
+.mv-card:nth-last-child(-n+3){border-bottom:none}
+.mv-card .mv-num{
+  font-family:var(--mono);font-size:11px;letter-spacing:.2em;
+  color:var(--orange);text-transform:uppercase;
+}
+.mv-card .mv-stat{
+  font-family:var(--display);font-weight:700;font-size:54px;
+  line-height:1;letter-spacing:-.025em;color:var(--purple);
+}
+.mv-card .mv-stat .unit{font-size:20px;color:var(--ink-soft);margin-left:4px}
+.mv-card h4{
+  font-family:var(--serif);font-weight:700;font-size:19px;
+  color:var(--ink);line-height:1.4;
+}
+.mv-card p{font-size:13.5px;line-height:1.7;color:var(--ink-soft)}
+.mv-card .icon-bg{
+  position:absolute;top:24px;right:28px;
+  font-family:var(--display);font-style:italic;font-weight:900;
+  font-size:80px;line-height:1;color:var(--ink);opacity:.06;
+}
+
+/* ====== AI Daily Summary feature spotlight ====== */
+.ai-spotlight{
+  margin-top:72px;
+  display:grid;grid-template-columns:5fr 7fr;gap:0;
+  background:var(--ink);color:var(--paper);
+  border:1px solid var(--ink);
+  position:relative;overflow:hidden;
+}
+.ai-spotlight::before{
+  content:"";position:absolute;top:-100px;right:-100px;
+  width:500px;height:500px;
+  background:radial-gradient(circle,rgba(238,90,36,.15) 0%,transparent 60%);
+  pointer-events:none;
+}
+.ai-spotlight-left{
+  padding:48px 40px;
+  border-right:1px solid rgba(250,246,239,.15);
+  position:relative;z-index:1;
+}
+.ai-spotlight-left .tag{
+  font-family:var(--mono);font-size:10px;letter-spacing:.25em;
+  color:var(--orange);text-transform:uppercase;
+  display:inline-flex;align-items:center;gap:10px;
+  margin-bottom:24px;
+}
+.ai-spotlight-left .tag::before{content:"";width:30px;height:1px;background:var(--orange)}
+.ai-spotlight-left h3{
+  font-family:var(--serif);font-weight:700;
+  font-size:38px;line-height:1.2;letter-spacing:-.015em;
+  color:var(--paper);margin-bottom:18px;
+}
+.ai-spotlight-left h3 em{font-family:var(--display);font-style:italic;font-weight:500;color:var(--orange)}
+.ai-spotlight-left .desc{
+  font-size:14.5px;line-height:1.75;
+  color:rgba(250,246,239,.75);
+  margin-bottom:24px;
+}
+.ai-spotlight-left .specs{display:flex;flex-direction:column;gap:0}
+.ai-spotlight-left .spec-row{
+  display:flex;justify-content:space-between;align-items:baseline;
+  padding:12px 0;border-top:1px solid rgba(250,246,239,.1);
+}
+.ai-spotlight-left .spec-row:last-child{border-bottom:1px solid rgba(250,246,239,.1)}
+.ai-spotlight-left .spec-row .k{
+  font-family:var(--mono);font-size:10px;letter-spacing:.15em;
+  text-transform:uppercase;color:rgba(250,246,239,.5);
+}
+.ai-spotlight-left .spec-row .v{
+  font-family:var(--serif);font-weight:600;font-size:15px;
+  color:var(--paper);
+}
+
+.ai-spotlight-right{
+  padding:36px 40px;
+  background:rgba(250,246,239,.03);
+  position:relative;z-index:1;
+}
+.ai-report-head{
+  display:flex;justify-content:space-between;align-items:baseline;
+  padding-bottom:14px;
+  border-bottom:1px solid rgba(250,246,239,.15);
+  margin-bottom:20px;
+}
+.ai-report-head .title{
+  font-family:var(--serif);font-weight:700;font-size:16px;
+  display:flex;align-items:center;gap:10px;color:var(--paper);
+}
+.ai-report-head .title .icon{
+  width:24px;height:24px;background:var(--orange);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;color:#fff;
+  font-family:var(--mono);
+}
+.ai-report-head .date{font-family:var(--mono);font-size:10px;letter-spacing:.15em;color:rgba(250,246,239,.5);text-transform:uppercase}
+
+.ai-block{margin-bottom:18px;padding-bottom:18px;border-bottom:1px dashed rgba(250,246,239,.12)}
+.ai-block:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.ai-block .bt{
+  font-family:var(--serif);font-weight:600;font-size:13.5px;
+  color:var(--orange);margin-bottom:8px;
+  display:flex;align-items:center;gap:8px;
+}
+.ai-block .bt::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--orange)}
+.ai-block p{
+  font-size:13px;line-height:1.7;color:rgba(250,246,239,.85);
+  padding-left:16px;
+}
+.ai-block p strong{color:var(--paper);font-weight:600}
+.ai-block p .hl{
+  background:rgba(238,90,36,.18);padding:1px 6px;
+  color:#ffb893;border-radius:3px;
+}
+.ai-copy-btn{
+  margin-top:8px;
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.2em;
+  color:var(--orange);text-transform:uppercase;
+  cursor:pointer;
+}
+
+/* ====== Mock B-end - expanded scrollable ====== */
+.mock-b-topnav{
+  position:sticky;top:0;
+  padding:10px 12px;background:#fff;
+  display:flex;justify-content:space-between;align-items:center;
+  border-bottom:1px solid #eee;
+  z-index:5;
+}
+.mock-b-topnav .tt-wrap{display:flex;align-items:center;gap:8px}
+.mock-b-topnav .menu-ic{width:22px;height:22px;background:#f5f5f5;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;color:#666}
+.mock-b-topnav .tt{font-size:12.5px;font-weight:600;color:#333}
+.mock-b-topnav .av{width:22px;height:22px;background:linear-gradient(135deg,#667eea,#764ba2);border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-size:9px}
+
+.mock-b-ai-card{
+  margin:8px 10px;
+  padding:12px;
+  background:linear-gradient(135deg,#667eea,#764ba2);
+  color:#fff;border-radius:10px;
+  position:relative;overflow:hidden;
+}
+.mock-b-ai-card .ai-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.mock-b-ai-card .ai-hd .nm{font-size:11px;font-weight:600;display:flex;align-items:center;gap:6px}
+.mock-b-ai-card .ai-hd .nm .bt{padding:1px 6px;background:rgba(255,255,255,.2);border-radius:8px;font-size:8px;font-weight:500}
+.mock-b-ai-card .ai-hd .dt{font-size:8px;opacity:.8}
+.mock-b-ai-card .ai-li{font-size:9.5px;line-height:1.6;margin-bottom:3px;padding-left:8px;position:relative;color:rgba(255,255,255,.95)}
+.mock-b-ai-card .ai-li::before{content:"·";position:absolute;left:0;color:#ffb893;font-weight:700}
+.mock-b-ai-card .ai-li b{font-weight:700}
+
+.mock-b-section-ttl{
+  padding:10px 12px 4px;font-size:11px;font-weight:600;color:#333;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.mock-b-section-ttl .more{font-size:9px;color:#999;font-weight:400}
+
+.mock-b-pkg{
+  margin:0 10px 6px;padding:8px 10px;
+  background:#fff;border:1px solid #f0f0f0;border-radius:8px;
+}
+.mock-b-pkg .pk-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.mock-b-pkg .pk-nm{font-size:10px;font-weight:500;color:#333}
+.mock-b-pkg .pk-pl{font-size:8px;color:#999;padding:1px 6px;background:#f5f5f5;border-radius:6px}
+.mock-b-pkg .pk-stats{display:flex;gap:8px;font-size:8px;color:#666}
+.mock-b-pkg .pk-stats b{color:#333;font-size:11px;font-weight:700;display:block}
+.mock-b-pkg .pk-bar{height:4px;background:#f0f0f0;border-radius:2px;margin-top:6px;overflow:hidden}
+.mock-b-pkg .pk-bar div{height:100%;background:#4caf50;border-radius:2px}
+
+.mock-b-queue{
+  margin:0 10px 6px;padding:10px;
+  background:#fff;border:1px solid #f0f0f0;border-radius:8px;
+}
+.mock-b-queue .qh{display:flex;justify-content:space-between;font-size:10px;font-weight:600;color:#333;margin-bottom:6px}
+.mock-b-queue .qh .tag{font-size:8px;padding:1px 6px;border-radius:6px;font-weight:500}
+.mock-b-queue .qh .tag.on{background:#e3f2fd;color:#2196f3}
+.mock-b-queue .qh .tag.off{background:#fff3e0;color:#ff9800}
+.mock-b-queue .qn{font-size:24px;font-weight:700;color:#667eea;text-align:center;margin:6px 0;line-height:1}
+.mock-b-queue .qs{display:flex;justify-content:space-around;font-size:8px;color:#999}
+.mock-b-queue .qs b{display:block;font-size:11px;color:#333;font-weight:600;margin-top:2px}
+
+.mock-b-rank{margin:0 10px 8px;background:#fff;border:1px solid #f0f0f0;border-radius:8px;padding:8px 10px}
+.mock-b-rank-row{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px dashed #f5f5f5}
+.mock-b-rank-row:last-child{border-bottom:none}
+.mock-b-rank-row .rk{width:16px;height:16px;border-radius:4px;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.mock-b-rank-row .rk.g{background:#fff3e0;color:#ff9800}
+.mock-b-rank-row .rk.s{background:#f5f5f5;color:#999}
+.mock-b-rank-row .rk.b{background:#fff8e1;color:#ffc107}
+.mock-b-rank-row .rk.n{background:#f5f5f5;color:#999}
+.mock-b-rank-row .em{font-size:13px;flex-shrink:0}
+.mock-b-rank-row .nm{flex:1;font-size:10px;color:#333}
+.mock-b-rank-row .ct{font-size:9px;color:#667eea;font-weight:600}
+
+/* Mock C-end home */
+.mock-c-header{
+  background:linear-gradient(135deg,#7c3aed,#a78bfa);color:#fff;
+  padding:32px 16px 18px;text-align:center;
+}
+.mock-c-logo{width:40px;height:40px;background:#fff;border-radius:10px;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.mock-c-name{font-size:13px;font-weight:600}
+.mock-c-hours{font-size:10px;opacity:.85;margin-top:2px}
+.mock-c-banner{
+  margin:12px;height:60px;border-radius:8px;
+  background:linear-gradient(135deg,#667eea,#764ba2);
+  color:#fff;display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:600;
+}
+.mock-c-funcs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 12px 12px}
+.mock-c-func{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px}
+.mock-c-func .ic{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px}
+.mock-c-func .lb{font-size:9px;color:#666}
+.mock-c-section-title{padding:8px 12px;font-size:11px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.mock-c-section-title .more{font-size:9px;color:#999}
+.mock-c-slot{
+  margin:0 12px 6px;background:#fff;border-radius:8px;
+  padding:8px 10px;display:flex;align-items:center;gap:8px;
+  box-shadow:0 1px 3px rgba(0,0,0,.06);
+}
+.mock-c-slot .time{font-size:11px;font-weight:600;color:#333;min-width:34px}
+.mock-c-slot .info{flex:1;font-size:9px;color:#999;line-height:1.4}
+.mock-c-slot .info .h4{font-size:10px;color:#333;font-weight:500;margin-bottom:1px}
+.mock-c-slot .btn{padding:3px 9px;background:#ff6b35;color:#fff;font-size:8px;border-radius:8px}
+
+/* Mock B-end dashboard */
+.mock-b-header{
+  padding:12px;background:#fff;display:flex;justify-content:space-between;align-items:center;
+  border-bottom:1px solid #eee;
+}
+.mock-b-header .tt{font-size:13px;font-weight:600}
+.mock-b-header .av{width:24px;height:24px;background:linear-gradient(135deg,#667eea,#764ba2);border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px}
+.mock-b-grid{padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mock-b-stat{padding:10px 8px;border-radius:8px;border:1px solid #f0f0f0}
+.mock-b-stat .l{font-size:8px;color:#999;margin-bottom:4px}
+.mock-b-stat .v{font-size:18px;font-weight:700;color:#333;line-height:1}
+.mock-b-stat .c{font-size:8px;color:#4caf50;margin-top:3px}
+.mock-b-stat.p{background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;border:none}
+.mock-b-stat.p .l,.mock-b-stat.p .v,.mock-b-stat.p .c{color:#fff}
+.mock-b-stat.p .l{color:rgba(255,255,255,.8)}
+.mock-b-stat.s{background:linear-gradient(135deg,#4caf50,#66bb6a);color:#fff;border:none}
+.mock-b-stat.s .l,.mock-b-stat.s .v,.mock-b-stat.s .c{color:#fff}
+.mock-b-stat.s .l{color:rgba(255,255,255,.8)}
+.mock-b-chart{
+  margin:8px 10px;padding:12px;border-radius:8px;
+  border:1px solid #f0f0f0;background:#f8f9ff;height:90px;position:relative;
+}
+.mock-b-chart .ttl{font-size:10px;font-weight:600;color:#333;margin-bottom:4px}
+.mock-b-chart svg{position:absolute;left:12px;right:12px;bottom:14px;top:24px;width:calc(100% - 24px)}
+
+.mvp-features{
+  margin-top:24px;
+  padding-top:24px;border-top:1px dashed var(--hairline);
+}
+.mvp-features h5{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:14px}
+.mvp-features ul{list-style:none;padding:0}
+.mvp-features li{
+  padding:8px 0;font-size:13px;color:var(--ink);
+  display:flex;align-items:flex-start;gap:10px;
+  border-bottom:1px dotted var(--hairline);
+}
+.mvp-features li:last-child{border:none}
+.mvp-features li .check{color:var(--green);font-family:var(--mono);font-weight:700;flex-shrink:0}
+.mvp-features li strong{color:var(--purple);font-weight:600}
+
+/* ============ REFLECTION ============ */
+.reflect{padding:120px 64px;background:var(--paper)}
+.reflect-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:48px;
+  margin-top:48px;
+}
+.reflect-col h3{
+  font-family:var(--serif);font-weight:700;font-size:26px;
+  margin-bottom:24px;color:var(--ink);
+  padding-bottom:14px;border-bottom:2px solid var(--ink);
+  display:flex;justify-content:space-between;align-items:baseline;
+}
+.reflect-col h3 .small{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--ink-soft);text-transform:uppercase;font-weight:400}
+
+.insight-list{display:flex;flex-direction:column;gap:0}
+.insight-item{
+  padding:20px 0;border-bottom:1px solid var(--hairline);
+  display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;
+}
+.insight-item:last-child{border:none}
+.insight-num{
+  font-family:var(--display);font-weight:600;font-style:italic;
+  font-size:24px;color:var(--purple);line-height:1;
+  min-width:30px;
+}
+.insight-item h5{
+  font-family:var(--serif);font-weight:600;font-size:16px;
+  color:var(--ink);margin-bottom:6px;
+}
+.insight-item p{font-size:13.5px;color:var(--ink-soft);line-height:1.7}
+
+/* Before/After */
+.compare-section{
+  margin-top:64px;
+  padding:48px;
+  background:var(--paper-warm);
+  border:1px solid var(--hairline);
+}
+.compare-section h3{
+  font-family:var(--serif);font-weight:700;font-size:28px;margin-bottom:8px;
+}
+.compare-section .sub{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--ink-soft);text-transform:uppercase;margin-bottom:36px}
+.compare-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:32px;align-items:stretch}
+.compare-col{
+  padding:28px;background:var(--paper);
+  border-top:3px solid;
+  display:flex;flex-direction:column;
+}
+.compare-col.before{border-top-color:var(--orange)}
+.compare-col.after{border-top-color:var(--purple)}
+.compare-col .tag{
+  font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+  margin-bottom:14px;
+}
+.compare-col.before .tag{color:var(--orange)}
+.compare-col.after .tag{color:var(--purple)}
+.compare-col h4{
+  font-family:var(--serif);font-weight:600;font-size:18px;
+  margin-bottom:14px;color:var(--ink);line-height:1.4;
+}
+.compare-col p{font-size:13.5px;line-height:1.75;color:var(--ink-soft)}
+.compare-arrow{
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--display);font-style:italic;font-weight:700;
+  font-size:28px;color:var(--orange);
+}
+
+/* ============ IMPACT / OUTCOME ============ */
+.impact{
+  padding:120px 64px;
+  background:linear-gradient(180deg,var(--paper) 0%,var(--paper-warm) 100%);
+}
+.impact-statement{
+  font-family:var(--serif);font-weight:500;
+  font-size:clamp(26px,3vw,40px);line-height:1.4;letter-spacing:-.01em;
+  max-width:1100px;margin-bottom:64px;
+  color:var(--ink);
+}
+.impact-statement .h{
+  background:linear-gradient(180deg,transparent 60%,rgba(91,76,219,.2) 60%);
+  padding:0 4px;
+}
+
+.impact-metrics{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:32px;
+}
+.impact-metric{
+  padding:36px 32px;background:var(--ink);color:var(--paper);
+  position:relative;overflow:hidden;
+}
+.impact-metric::before{
+  content:"";position:absolute;top:0;left:0;width:100%;height:3px;
+  background:linear-gradient(90deg,var(--purple),var(--orange));
+}
+.impact-metric .label{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(250,246,239,.6);margin-bottom:18px}
+.impact-metric .from-to{display:flex;align-items:baseline;gap:14px;margin-bottom:14px}
+.impact-metric .from{
+  font-family:var(--display);font-weight:500;font-size:30px;
+  color:rgba(250,246,239,.4);text-decoration:line-through;text-decoration-thickness:1px;
+}
+.impact-metric .arr{color:var(--orange);font-family:var(--mono);font-size:16px}
+.impact-metric .to{
+  font-family:var(--display);font-weight:700;font-size:54px;line-height:1;
+  color:var(--paper);letter-spacing:-.02em;
+}
+.impact-metric .desc{font-size:13px;color:rgba(250,246,239,.7);line-height:1.65;margin-top:14px}
+.impact-metric .delta{
+  position:absolute;bottom:18px;right:22px;
+  font-family:var(--display);font-style:italic;font-weight:700;
+  font-size:32px;color:var(--orange);
+}
+
+/* ============ TEAM ============ */
+.team{padding:120px 64px;background:var(--ink);color:var(--paper)}
+.team .section-num{color:rgba(250,246,239,.5)}
+.team .section-num::before{background:rgba(250,246,239,.4)}
+.team .section-title{color:var(--paper)}
+.team .section-title em{color:#9d8fff}
+.team .section-lead{color:rgba(250,246,239,.7)}
+
+.team-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:24px;
+  margin-top:48px;
+}
+.team-card{
+  padding:32px 24px 28px;
+  background:rgba(250,246,239,.04);
+  border:1px solid rgba(250,246,239,.12);
+  position:relative;
+  transition:transform .3s, border-color .3s;
+}
+.team-card:hover{transform:translateY(-4px);border-color:var(--orange)}
+.team-card .id{
+  font-family:var(--mono);font-size:10px;letter-spacing:.15em;
+  color:rgba(250,246,239,.4);margin-bottom:18px;
+}
+.team-card h4{
+  font-family:var(--serif);font-weight:700;font-size:22px;
+  color:var(--paper);margin-bottom:6px;
+}
+.team-card .role{
+  font-family:var(--display);font-style:italic;font-weight:500;
+  font-size:14px;color:var(--orange);
+  margin-bottom:14px;
+}
+.team-card p{font-size:13px;color:rgba(250,246,239,.7);line-height:1.65}
+
+/* ============ FOOTER ============ */
+footer{
+  padding:80px 64px 48px;background:var(--ink);
+  color:rgba(250,246,239,.6);
+  border-top:1px solid rgba(250,246,239,.1);
+}
+.footer-top{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  padding-bottom:48px;border-bottom:1px solid rgba(250,246,239,.1);
+  margin-bottom:32px;
+}
+.footer-brand{
+  font-family:var(--serif);font-weight:900;
+  font-size:clamp(48px,8vw,120px);line-height:.9;
+  letter-spacing:-.03em;color:var(--paper);
+}
+.footer-brand em{font-family:var(--display);font-style:italic;font-weight:500;color:var(--orange)}
+.footer-meta{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;text-align:right}
+.footer-bottom{
+  display:flex;justify-content:space-between;
+  font-family:var(--mono);font-size:10px;letter-spacing:.2em;
+  text-transform:uppercase;color:rgba(250,246,239,.4);
+}
+
+/* Responsive */
+@media (max-width: 1100px){
+  .rail{display:none}
+  section{padding:80px 32px}
+  .hero{padding:120px 32px 60px}
+  .hero-bead{display:none}
+  .hero-bottom{grid-template-columns:1fr 1fr;gap:24px}
+  .exec-grid{grid-template-columns:repeat(2,1fr)}
+  .exec-card{grid-column:span 1}
+  .exec-quote{grid-column:span 2}
+  .bg-grid{grid-template-columns:1fr;gap:40px}
+  .method-grid{grid-template-columns:repeat(2,1fr)}
+  .platform-data{grid-template-columns:repeat(2,1fr)}
+  .field-grid,.modules-content,.reflect-grid,.compare-grid,.mvp-screens,.persona-grid{grid-template-columns:1fr}
+  .merchant-value{grid-template-columns:1fr 1fr}
+  .mv-card{border-right:1px solid var(--hairline)!important;border-bottom:1px solid var(--hairline)!important}
+  .mv-card:nth-child(2n){border-right:none!important}
+  .ai-spotlight{grid-template-columns:1fr}
+  .ai-spotlight-left{border-right:none;border-bottom:1px solid rgba(250,246,239,.15)}
+  .compare-grid{gap:16px}
+  .compare-arrow{display:none}
+  .sdec-grid{grid-template-columns:1fr 1fr}
+  .smart-letters,.targets,.impact-metrics,.dim-grid,.team-grid{grid-template-columns:1fr 1fr;gap:16px}
+  .workflow-diagram{grid-template-columns:1fr;gap:20px}
+  .wf-arrow{transform:rotate(90deg)}
+  .mvp-cta{flex-direction:column;align-items:flex-start;gap:24px;padding:32px}
+  .footer-top{flex-direction:column;align-items:flex-start;gap:24px}
+  .topbar{padding:14px 24px}
+}
+@media (max-width: 640px){
+  section{padding:60px 22px}
+  .hero{padding:100px 22px 60px}
+  .hero-bottom{grid-template-columns:1fr 1fr}
+  .exec-grid{grid-template-columns:1fr}
+  .exec-card,.exec-quote{grid-column:span 1}
+  .method-grid,.platform-data,.smart-letters,.targets,.impact-metrics,.dim-grid,.team-grid,.sdec-grid,.merchant-value{grid-template-columns:1fr}
+  .mv-card{border-right:none!important}
+  .pain-bar-row{grid-template-columns:1fr;gap:8px}
+  .pain-bar-row .val{text-align:left}
+  .footer-bottom{flex-direction:column;gap:8px}
+}
+</style>
+</head>
+<body>
+
+<!-- Top bar -->
+<div class="progress-bar" id="progressBar"></div>
+<div class="topbar">
+  <div class="topbar-left">
+    <div class="topbar-logo">Hand <em>in</em> House</div>
+    <div class="topbar-meta">数智化体验升级 / Final Report 2026</div>
+  </div>
+  <div class="topbar-right">步步为赢 · 数智咨询团队</div>
+</div>
+
+<!-- Side rail -->
+<nav class="rail">
+  <a href="#hero" class="active">00 · Overture</a>
+  <a href="#exec">01 · Summary</a>
+  <a href="#background">02 · Context</a>
+  <a href="#research">03 · Research</a>
+  <a href="#pain">04 · Diagnosis</a>
+  <a href="#smart">05 · Targets</a>
+  <a href="#solution">06 · Solution</a>
+  <a href="#mvp">07 · MVP</a>
+  <a href="#reflect">08 · Iteration</a>
+  <a href="#impact">09 · Impact</a>
+  <a href="#team">10 · Team</a>
+</nav>
+
+<main>
+
+<!-- ====================== HERO ====================== -->
+<section class="hero" id="hero">
+  <div class="hero-meta-row">
+    <span>福州 · 东街口 · 三坊七巷商圈</span>
+    <span>FINAL REPORT / 2026.05</span>
+  </div>
+
+  <svg class="hero-bead" viewBox="0 0 200 200">
+    <defs>
+      <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#5b4cdb"/>
+        <stop offset="100%" stop-color="#ee5a24"/>
+      </linearGradient>
+    </defs>
+    <!-- bead pattern grid -->
+    <g opacity="0.85">
+      <circle cx="40" cy="40" r="9" fill="#ee5a24"/>
+      <circle cx="65" cy="40" r="9" fill="#5b4cdb"/>
+      <circle cx="90" cy="40" r="9" fill="#1a1625"/>
+      <circle cx="115" cy="40" r="9" fill="#5b4cdb"/>
+      <circle cx="140" cy="40" r="9" fill="#ee5a24"/>
+      <circle cx="40" cy="65" r="9" fill="#5b4cdb"/>
+      <circle cx="65" cy="65" r="9" fill="#1a1625"/>
+      <circle cx="90" cy="65" r="9" fill="#ee5a24"/>
+      <circle cx="115" cy="65" r="9" fill="#1a1625"/>
+      <circle cx="140" cy="65" r="9" fill="#5b4cdb"/>
+      <circle cx="40" cy="90" r="9" fill="#1a1625"/>
+      <circle cx="65" cy="90" r="9" fill="#ee5a24"/>
+      <circle cx="90" cy="90" r="9" fill="url(#bg1)"/>
+      <circle cx="115" cy="90" r="9" fill="#ee5a24"/>
+      <circle cx="140" cy="90" r="9" fill="#1a1625"/>
+      <circle cx="40" cy="115" r="9" fill="#5b4cdb"/>
+      <circle cx="65" cy="115" r="9" fill="#1a1625"/>
+      <circle cx="90" cy="115" r="9" fill="#ee5a24"/>
+      <circle cx="115" cy="115" r="9" fill="#1a1625"/>
+      <circle cx="140" cy="115" r="9" fill="#5b4cdb"/>
+      <circle cx="40" cy="140" r="9" fill="#ee5a24"/>
+      <circle cx="65" cy="140" r="9" fill="#5b4cdb"/>
+      <circle cx="90" cy="140" r="9" fill="#1a1625"/>
+      <circle cx="115" cy="140" r="9" fill="#5b4cdb"/>
+      <circle cx="140" cy="140" r="9" fill="#ee5a24"/>
+    </g>
+  </svg>
+
+  <h1 class="hero-title">
+    让 <em>预约</em> 与<br>
+    排队，回归 <span class="accent">流畅。</span>
+  </h1>
+
+  <div class="hero-sub">
+    <p class="lead">滴爱歪 · Hand in House 数智化体验升级与运营优化</p>
+    <p style="margin-top:18px">一份从微信聊天截图开始，到 AI 调度引擎落地的全过程纪实 — 我们用七天调研、五人现场观察、十次迭代，让一家手工小店摆脱"店员每日 2 小时手抄预约"的低效困境。</p>
+  </div>
+
+  <div class="hero-bottom">
+    <div class="hero-stat">
+      <div class="num"><span>1.5–2</span><span class="pct">h</span></div>
+      <div class="lbl">店员每日处理预约耗时</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num orange">23<span class="pct">%</span></div>
+      <div class="lbl">高峰期顾客流失率</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num purple">40<span class="pct">%</span></div>
+      <div class="lbl">预约顾客到店仍需等待</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">187<span class="pct">条</span></div>
+      <div class="lbl">单周预约相关微信消息</div>
+    </div>
+  </div>
+
+  <div class="hero-arrow">
+    <span>SCROLL</span>
+    <span style="font-size:14px;letter-spacing:0">↓</span>
+  </div>
+</section>
+
+<!-- ====================== EXEC SUMMARY ====================== -->
+<section class="exec" id="exec">
+  <div class="section-num">01 / Executive Summary</div>
+  <h2 class="section-title">把<em>人工调度</em>，<br>变成<span style="color:var(--orange);font-style:normal">数据自驱</span>。</h2>
+  <p class="section-lead cjk-lead">店员从"传话筒"回归"匠人"角色，顾客从"盲等"走向"可预期"，门店从经验管理走向数据决策 — 这是我们以 MVP 小程序验证的核心命题。</p>
+
+  <div class="exec-grid">
+    <div class="exec-card">
+      <div class="tag">Pain · 痛点</div>
+      <div class="v">2<span class="unit">小时/天</span></div>
+      <div class="d">店员每天耗费近 2 小时手工处理预约咨询、登记纸质本、协调排队，挤占核心教学与销售时间。</div>
+    </div>
+    <div class="exec-card">
+      <div class="tag">Pain · 痛点</div>
+      <div class="v">23<span class="unit">%</span></div>
+      <div class="d">高峰期因排队混乱、无可视化等待信息，4 组顾客中即有 1 组现场流失。</div>
+    </div>
+    <div class="exec-card">
+      <div class="tag">Solution · 方案</div>
+      <div class="v">3<span class="unit">大维度</span></div>
+      <div class="d">小程序预约 + 双队列分流 + 数智服务看板，覆盖 C 端体验、B 端调度与决策三层。</div>
+    </div>
+    <div class="exec-card">
+      <div class="tag">Outcome · 预期</div>
+      <div class="v">↓ 70<span class="unit">%</span></div>
+      <div class="d">预约处理耗时降至 20 分钟，等待比例 40% → 5%，流失率 23% → 8%。</div>
+    </div>
+
+    <div class="exec-quote">
+      <em>"</em>当一家月入 30 万、靠老板记小本本的拼豆店，开始用<span class="underline">号源池隔离</span>、<span class="underline">实时配额校正</span>与 <span class="underline">AI 经营总结</span>来运营 — 数智化不是大公司的专利，而是每一家小店<em>都该拥有</em>的能力。<em>"</em>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== BACKGROUND ====================== -->
+<section id="background">
+  <div class="section-num">02 / 项目背景</div>
+  <h2 class="section-title">福州东街口，<br>一家被<em>顾客追着排队</em>的小店。</h2>
+  <p class="section-lead cjk-lead">滴爱歪不是缺客流，恰恰相反 — 它的问题源于"太火"。我们要解决的，是热度涌入后，那道夹在顾客与店员之间的人工传话链。</p>
+
+  <div class="bg-grid">
+    <div class="bg-card">
+      <h4>About · 店铺画像</h4>
+      <div class="big"><span class="cjk">滴爱歪 · Hand in House</span><br><em>(东街口拍照手工店)</em></div>
+      <p>福州东街口、三坊七巷商圈的网红 DIY 手作屋，以拼豆、奶油胶、大头贴为核心体验。小红书 #滴爱歪手作屋 累计 29.4 万浏览、抖音 #滴爱歪手作屋 197.5 万播放、大众点评 4.7 分。</p>
+    </div>
+
+    <div class="bg-stack">
+      <div class="bg-row">
+        <div class="label">所属行业</div>
+        <div class="val">手作体验 / 文创零售 / 线下社交娱乐</div>
+      </div>
+      <div class="bg-row">
+        <div class="label">团队规模</div>
+        <div class="val">店长 <span class="em">1</span> 人 · 全职/兼职店员 <span class="em">3–4</span> 人</div>
+      </div>
+      <div class="bg-row">
+        <div class="label">日均客流</div>
+        <div class="val">平日 20–35 组，周末高峰 <span class="em">40+</span> 组</div>
+      </div>
+      <div class="bg-row">
+        <div class="label">人均消费</div>
+        <div class="val">¥ 40 – ¥ 60，套餐区间 ¥ 19 – ¥ 100</div>
+      </div>
+      <div class="bg-row">
+        <div class="label">核心人群</div>
+        <div class="val">18–35 岁年轻女性、学生、亲子家庭</div>
+      </div>
+      <div class="bg-row">
+        <div class="label">核心场景</div>
+        <div class="val">情侣约会 · 闺蜜打卡 · 周末解压 · 亲子遛娃</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Old flow -->
+  <div class="flow-old">
+    <h4>转型前 · 纯人工模式</h4>
+    <div class="sub">As-Is Workflow / Before Digitalization</div>
+    <div class="flow-steps">
+      <div class="flow-step">顾客到店</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">询问项目</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step pain">店员手翻微信/纸质本</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step pain">口头估算排队时间</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">安排座位</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">指导制作</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step pain">店员手工结账</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step pain">数据零散记录</div>
+    </div>
+    <p style="margin-top:24px;font-family:var(--serif);font-style:italic;font-size:16px;color:var(--ink-soft);line-height:1.6">⚠ 核心发现：4 个红色节点中，每一个都依赖单点人工记忆 — 一旦撞约、漏登、误传，便直接转化为顾客流失。</p>
+  </div>
+</section>
+
+<!-- ====================== RESEARCH ====================== -->
+<section class="research" id="research">
+  <div class="section-num">03 / 前期调研过程</div>
+  <h2 class="section-title"><em>七天</em>，三个平台，<br>一百八十七条聊天记录。</h2>
+  <p class="section-lead cjk-lead">我们坚信痛点不是想出来的，是数出来的。从店长访谈、现场蹲点到三平台舆情分析，每一个数字都来自真实的店铺现场。</p>
+
+  <!-- Methods -->
+  <div class="method-grid">
+    <div class="method-card">
+      <div class="icon">01</div>
+      <h5>深度访谈</h5>
+      <p>店长 1 人 + 店员 3–4 人，每场约 1.5 小时，挖掘当前预约记录方式与期望功能。</p>
+    </div>
+    <div class="method-card">
+      <div class="icon">02</div>
+      <h5>现场观察</h5>
+      <p>周末高峰（3/21）+ 工作日平峰（3/23）两轮蹲点，记录到店、询问、排队、离店全程。</p>
+    </div>
+    <div class="method-card">
+      <div class="icon">03</div>
+      <h5>顾客问卷</h5>
+      <p>线上 + 线下结合，至少 10 位到店顾客 + 5 位潜在顾客，调查预约习惯与功能偏好。</p>
+    </div>
+    <div class="method-card">
+      <div class="icon">04</div>
+      <h5>竞品对标</h5>
+      <p>东街口 / 三坊七巷周边 4 家同类手作店 — 七七 DIY、花间拼豆、豆立豆、瑞礼手作。</p>
+    </div>
+    <div class="method-card">
+      <div class="icon">05</div>
+      <h5>数据采集</h5>
+      <p>调取近 7 天微信聊天记录 187 条、客流登记表，量化预约耗时与高峰时段分布。</p>
+    </div>
+  </div>
+
+  <!-- Platform Data -->
+  <h3 style="font-family:var(--serif);font-weight:700;font-size:30px;margin-bottom:32px;letter-spacing:-.01em">三平台舆情数据分析</h3>
+
+  <!-- 抖音 -->
+  <div class="platform-section">
+    <div class="platform-head">
+      <h3>抖音 · 奶盐小兔</h3>
+      <div class="meta">短视频 / 内容种草 / 引流到店</div>
+    </div>
+    <div class="platform-data">
+      <div class="platform-stat">
+        <div class="v">155</div>
+        <div class="l">作品总量</div>
+      </div>
+      <div class="platform-stat">
+        <div class="v">2.9<span class="small">万</span></div>
+        <div class="l">总点赞</div>
+      </div>
+      <div class="platform-stat">
+        <div class="v">1,502</div>
+        <div class="l">粉丝数</div>
+      </div>
+      <div class="platform-stat">
+        <div class="v">4.7<span class="small">/5</span></div>
+        <div class="l">店铺评分</div>
+      </div>
+    </div>
+    <div class="topic-pills">
+      <span class="topic-pill">#滴爱歪手作屋 <span class="num">197.5万次播放</span></span>
+      <span class="topic-pill alt">#滴爱歪手作屋diy <span class="num">11.6万次播放</span></span>
+      <span class="topic-pill">参与人数 <span class="num">188 + 10</span></span>
+      <span class="topic-pill alt">好评/差评 <span class="num">68 / 0</span></span>
+    </div>
+    <div class="platform-insight" style="margin-top:20px">
+      <strong>内容洞察：</strong>高赞视频以 <span class="hl">店员日常 vlog</span> 与 <span class="hl">拼豆创作产出</span> 为两大主线，标题规律为 <em>"网络热梗 + 趣味化表达"</em> 搭配 <em>"第一视角 / 沉浸式叙事"</em>。客单价区间 <strong>¥19–¥100</strong>。
+    </div>
+  </div>
+
+  <!-- 小红书 -->
+  <div class="platform-section">
+    <div class="platform-head">
+      <h3>小红书 · 滴爱歪手作屋（东街口店）</h3>
+      <div class="meta">图文笔记 / 搜索决策 / 打卡转化</div>
+    </div>
+    <div class="platform-data">
+      <div class="platform-stat">
+        <div class="v">1,398</div>
+        <div class="l">笔记总量</div>
+      </div>
+      <div class="platform-stat">
+        <div class="v">2.1<span class="small">万</span></div>
+        <div class="l">总点赞</div>
+      </div>
+      <div class="platform-stat">
+        <div class="v">9,058</div>
+        <div class="l">总收藏</div>
+      </div>
+      <div class="platform-stat">
+        <div class="v">3,983</div>
+        <div class="l">粉丝数</div>
+      </div>
+    </div>
+    <div class="topic-pills">
+      <span class="topic-pill">#滴爱歪手作屋 <span class="num">29.4万浏览</span></span>
+      <span class="topic-pill alt">#我染上了拼豆 <span class="num">61.5亿浏览</span></span>
+      <span class="topic-pill">#福州拼豆 <span class="num">208.5万浏览</span></span>
+      <span class="topic-pill alt">粉丝转化率 <span class="num">约 13.25%</span></span>
+    </div>
+    <div class="platform-insight" style="margin-top:20px">
+      <strong>内容洞察：</strong>高赞笔记以 <span class="hl">门店位置指引</span>、<span class="hl">视频导航</span> 为最稀缺需求，标价 <strong>¥33/人</strong>。15 条评论中 13 推荐，<span class="hl">"超详细位置指引"</span> 类内容拉满搜索流量 — 印证用户在到店前严重依赖外部攻略。
+    </div>
+  </div>
+
+  <!-- 大众点评 -->
+  <div class="platform-section">
+    <div class="platform-head">
+      <h3>大众点评 · 探店笔记</h3>
+      <div class="meta">长评 / 团购转化 / 复购决策</div>
+    </div>
+    <div class="platform-data">
+      <div class="platform-stat">
+        <div class="v">120–150</div>
+        <div class="l">笔记总量</div>
+      </div>
+      <div class="platform-stat">
+        <div class="v">100<span class="small">万+</span></div>
+        <div class="l">总浏览</div>
+      </div>
+      <div class="platform-stat">
+        <div class="v">¥40–60</div>
+        <div class="l">人均消费</div>
+      </div>
+      <div class="platform-stat">
+        <div class="v">30–50</div>
+        <div class="l">周末日均咨询量</div>
+      </div>
+    </div>
+
+    <div class="bar-compare" style="background:var(--paper);padding:28px;margin-top:24px;border:1px solid var(--hairline)">
+      <h5>评论高频词分布（5月8日抽样 N=150）</h5>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:18px">
+        <div>
+          <div style="font-family:var(--serif);font-weight:600;font-size:14px;color:var(--green);margin-bottom:10px">✓ 好评高频词</div>
+          <div class="bar-row"><div class="name">耐心 · 教学</div><div class="bar-bg"><div class="bar-fill green" style="width:85%">85</div></div></div>
+          <div class="bar-row"><div class="name">不限时</div><div class="bar-bg"><div class="bar-fill green" style="width:72%">72</div></div></div>
+          <div class="bar-row"><div class="name">221色 颜色全</div><div class="bar-bg"><div class="bar-fill green" style="width:64%">64</div></div></div>
+          <div class="bar-row"><div class="name">好拍 · 出片</div><div class="bar-bg"><div class="bar-fill green" style="width:58%">58</div></div></div>
+        </div>
+        <div>
+          <div style="font-family:var(--serif);font-weight:600;font-size:14px;color:var(--orange);margin-bottom:10px">⚠ 吐槽与疑问</div>
+          <div class="bar-row"><div class="name">人多挤 · 排队</div><div class="bar-bg"><div class="bar-fill orange" style="width:78%">78</div></div></div>
+          <div class="bar-row"><div class="name">烫豆慢 · 等待久</div><div class="bar-bg"><div class="bar-fill orange" style="width:62%">62</div></div></div>
+          <div class="bar-row"><div class="name">要不要预约</div><div class="bar-bg"><div class="bar-fill orange" style="width:55%">55</div></div></div>
+          <div class="bar-row"><div class="name">座位少</div><div class="bar-bg"><div class="bar-fill orange" style="width:48%">48</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Field research -->
+  <div class="field-section">
+    <h3 style="font-family:var(--serif);font-weight:700;font-size:30px;margin-bottom:32px;letter-spacing:-.01em">现场调研数据</h3>
+
+    <div class="field-grid">
+      <div class="field-block">
+        <div class="field-block-head">
+          <h4>人工效率数据</h4>
+          <span class="badge">店员视角</span>
+        </div>
+        <div class="field-row"><div class="k">日均微信咨询处理耗时</div><div class="v">1.5–2 <span style="font-size:13px;color:var(--ink-soft)">小时/天</span></div></div>
+        <div class="field-row"><div class="k">单条咨询消息处理时长</div><div class="v">3–5 <span style="font-size:13px;color:var(--ink-soft)">分钟/条</span></div></div>
+        <div class="field-row"><div class="k">顾客消息→回复平均间隔（工作日）</div><div class="v">~ 15 <span style="font-size:13px;color:var(--ink-soft)">分钟</span></div></div>
+        <div class="field-row"><div class="k">顾客消息→回复平均间隔（高峰）</div><div class="v">~ 30 <span style="font-size:13px;color:var(--ink-soft)">分钟</span></div></div>
+        <div class="field-row"><div class="k">手工登记预约错误率</div><div class="v"><span class="pct">~ 8%</span></div></div>
+      </div>
+
+      <div class="field-block">
+        <div class="field-block-head">
+          <h4>客流与流失数据</h4>
+          <span class="badge warm">顾客视角</span>
+        </div>
+        <div class="field-row"><div class="k">周末高峰平均到店组数</div><div class="v">18 <span style="font-size:13px;color:var(--ink-soft)">组/天</span></div></div>
+        <div class="field-row"><div class="k">工作日平峰平均到店组数</div><div class="v">6 <span style="font-size:13px;color:var(--ink-soft)">组/天</span></div></div>
+        <div class="field-row"><div class="k">高峰：顾客到店→开始制作</div><div class="v">25 <span style="font-size:13px;color:var(--ink-soft)">分钟</span></div></div>
+        <div class="field-row"><div class="k">平峰：顾客到店→开始制作</div><div class="v">8 <span style="font-size:13px;color:var(--ink-soft)">分钟</span></div></div>
+        <div class="field-row"><div class="k">高峰询问后直接离开比例</div><div class="v"><span class="pct" style="color:var(--orange)">23%</span></div></div>
+      </div>
+    </div>
+
+    <!-- User preference -->
+    <div class="field-block" style="margin-top:32px">
+      <div class="field-block-head">
+        <h4>用户预约偏好（N=15）</h4>
+        <span class="badge">问卷数据</span>
+      </div>
+      <div class="bar-compare">
+        <div class="bar-row">
+          <div class="name">小程序自助预约</div>
+          <div class="bar-bg"><div class="bar-fill" style="width:78%">78% · 希望提前选时段、看款式</div></div>
+        </div>
+        <div class="bar-row">
+          <div class="name">人工微信预约</div>
+          <div class="bar-bg"><div class="bar-fill orange" style="width:22%">22% · 偏好一对一沟通</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Persona -->
+  <div class="persona">
+    <div class="persona-head">
+      <h4>用户画像 · Core Persona</h4>
+      <div class="mono">2026 · QUALITATIVE SYNTHESIS</div>
+    </div>
+    <div class="persona-grid">
+      <div class="persona-attr">
+        <h5>年龄</h5>
+        <p>18–30 岁<br><span style="font-size:13px;color:rgba(250,246,239,.6);font-family:var(--body)">学生 / 年轻白领 / 情侣</span></p>
+      </div>
+      <div class="persona-attr">
+        <h5>地域</h5>
+        <p>本地 70%+<br><span style="font-size:13px;color:rgba(250,246,239,.6);font-family:var(--body)">游客 30% · 三坊七巷顺路</span></p>
+      </div>
+      <div class="persona-attr">
+        <h5>价值诉求</h5>
+        <p>治愈解压<br><span style="font-size:13px;color:rgba(250,246,239,.6);font-family:var(--body)">DIY 体验 · 社交打卡</span></p>
+      </div>
+      <div class="persona-attr">
+        <h5>触媒习惯</h5>
+        <p>小红书重度<br><span style="font-size:13px;color:rgba(250,246,239,.6);font-family:var(--body)">抖音种草 · 大众点评决策</span></p>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(250,246,239,.15);padding-top:24px;margin-top:8px">
+      <h5 style="font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);margin-bottom:12px">高频消费场景 · Top Scenarios</h5>
+      <div class="persona-scene">
+        <span>情侣约会（占比最高）</span>
+        <span>闺蜜/朋友聚会</span>
+        <span>单人解压 · 周末放空</span>
+        <span>亲子/家庭遛娃</span>
+        <span>三坊七巷游客顺路</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== PAIN DIAGNOSIS - SDEC ====================== -->
+<section id="pain">
+  <div class="section-num">04 / 痛点诊断</div>
+  <h2 class="section-title">SDEC 框架下的<br><em>定性</em> + <span class="orange">定量</span> 锁定。</h2>
+  <p class="section-lead cjk-lead">主体（Who）→ 业务（Doing）→ 环境（Environment）→ 压缩（Compression）。我们用四个维度系统拆解，让"店员太忙"这种笼统说法，落到可量化、可解决的具体行为上。</p>
+
+  <div class="sdec-grid">
+    <div class="sdec-cell">
+      <div class="letter">S</div>
+      <div class="tag">Situation · 主体定义</div>
+      <h4>谁<br>在经营？</h4>
+      <ul>
+        <li>福州滴爱歪手作屋（东街口店）</li>
+        <li>行业：手作体验 / 文创零售 / 线下社交娱乐</li>
+        <li>店长 1 人 + 店员 3–4 人</li>
+        <li>日均服务 20–35 组，周末高峰 40+</li>
+      </ul>
+    </div>
+
+    <div class="sdec-cell">
+      <div class="letter">D</div>
+      <div class="tag">Doing · 业务梳理</div>
+      <h4>每天<br>做什么？</h4>
+      <ul>
+        <li>接待咨询 · 查阅纸质或微信预约</li>
+        <li>口头估算等待时间</li>
+        <li>分配座位 · 指导制作 · 收银结账</li>
+        <li>预约信息散落于不同店员的私人微信</li>
+      </ul>
+    </div>
+
+    <div class="sdec-cell">
+      <div class="letter">E</div>
+      <div class="tag">Environment · 环境压力</div>
+      <h4>瓶颈<br>在哪里？</h4>
+      <ul>
+        <li>周末高峰顾客集中、店员一人多职</li>
+        <li>预约 + 排队全依赖人工微信 + 纸本</li>
+        <li>缺乏可视化排队与到店提醒机制</li>
+        <li>时间冲突频发、撞约事件每周 3–5 次</li>
+      </ul>
+    </div>
+
+    <div class="sdec-cell" style="background:var(--ink);color:var(--paper);border-color:var(--ink)">
+      <div class="letter" style="color:var(--orange);opacity:.25">C</div>
+      <div class="tag" style="color:var(--orange)">Compression · 痛点定性</div>
+      <h4 style="color:var(--paper)">一句话<br>说清楚</h4>
+      <p style="font-family:var(--serif);font-style:italic;font-size:16px;line-height:1.6;color:rgba(250,246,239,.85);margin-top:auto">"预约与排队管理高度人工化，缺乏数智化工具，导致顾客体验不稳定、店员运营效率低。"</p>
+    </div>
+  </div>
+
+  <!-- Pain quantification -->
+  <div class="pain-quant">
+    <h3>痛点量化 · 一组数字看见严重程度</h3>
+    <div class="sub">DAILY PAIN, MEASURED</div>
+
+    <div class="pain-bars">
+      <div class="pain-bar-row">
+        <div class="name">店员每日预约耗时</div>
+        <div class="pain-bar-bg"><div class="pain-bar-fill" style="width:85%">占店员有效工时 25–30%</div></div>
+        <div class="val">2 h</div>
+      </div>
+      <div class="pain-bar-row">
+        <div class="name">单条咨询处理时长</div>
+        <div class="pain-bar-bg"><div class="pain-bar-fill" style="width:50%">含沟通 + 确认档期 + 手动登记</div></div>
+        <div class="val">5 min</div>
+      </div>
+      <div class="pain-bar-row">
+        <div class="name">高峰流失率</div>
+        <div class="pain-bar-bg"><div class="pain-bar-fill" style="width:46%">直接关联坪效损失</div></div>
+        <div class="val">23 %</div>
+      </div>
+      <div class="pain-bar-row">
+        <div class="name">预约顾客到店再等待比例</div>
+        <div class="pain-bar-bg"><div class="pain-bar-fill" style="width:80%">"约了等于没约"信任崩塌</div></div>
+        <div class="val">40 %</div>
+      </div>
+      <div class="pain-bar-row">
+        <div class="name">人工登记错误率</div>
+        <div class="pain-bar-bg"><div class="pain-bar-fill" style="width:16%">含漏登、改约、撞约</div></div>
+        <div class="val">8 %</div>
+      </div>
+    </div>
+
+    <p style="font-family:var(--serif);font-style:italic;font-size:18px;line-height:1.6;margin-top:36px;color:rgba(250,246,239,.85);max-width:900px">
+      → 测算得出：相当于 <span style="color:var(--orange);font-weight:600;font-style:normal">0.2 个人力/天</span> 被占用于非核心教学与销售工作 — 这就是我们要数智化攻破的核心战场。
+    </p>
+  </div>
+</section>
+
+<!-- ====================== SMART ====================== -->
+<section class="smart" id="smart">
+  <div class="section-num">05 / SMART 目标</div>
+  <h2 class="section-title">把<em>"店员喘口气"</em>，<br>变成<span class="orange">可验证的承诺</span>。</h2>
+
+  <div class="smart-statement">
+    为解决滴爱歪手作屋 <span class="h">人工预约排队耗时 1.5–2 小时/日</span> 的问题，<br>
+    我们于 <span class="target">2026 年 5 月 11 日前</span>，；落地"预约 + 排队 + 提醒"小程序，<br>
+    <span class="target">预计预约顾客到店等待比例降至 10% 以下</span>、<span class="target">高峰期顾客流失率降至 10% 以下</span>。
+  </div>
+
+  <div class="smart-letters">
+    <div class="smart-letter">
+      <div class="big">S</div>
+      <div class="word">Specific · 具体</div>
+      <p>明确锁定"预约 + 排队"环节，不做大而空的"数字化转型"。</p>
+    </div>
+    <div class="smart-letter">
+      <div class="big">M</div>
+      <div class="word">Measurable · 可衡量</div>
+      <p>三项核心指标全部可量化，且数据来源为门店后台与小程序日志。</p>
+    </div>
+    <div class="smart-letter">
+      <div class="big">A</div>
+      <div class="word">Achievable · 可实现</div>
+      <p>沿用现有店员人力，仅引入一套轻量小程序，无需硬件改造。</p>
+    </div>
+    <div class="smart-letter">
+      <div class="big">R</div>
+      <div class="word">Relevant · 相关</div>
+      <p>直接对应当前 0.2 人力/天的浪费 + 23% 流失率，痛点闭环。</p>
+    </div>
+    <div class="smart-letter">
+      <div class="big">T</div>
+      <div class="word">Time-bound · 限时</div>
+      <p>2026 年 6 月 30 日前完成 MVP 上线 + 一轮迭代验证。</p>
+    </div>
+  </div>
+
+  <!-- Target metrics -->
+  <div class="targets">
+    <div class="target-col">
+      <h6>指标 01 · 店员预约耗时</h6>
+      <div class="target-flow">
+        <span class="target-from">2 h</span>
+        <span class="target-arrow">→</span>
+        <span class="target-to">20 min</span>
+      </div>
+      <p class="note">↓ 约 70%，相当于释放 0.18 个人/天</p>
+    </div>
+    <div class="target-col">
+      <h6>指标 02 · 预约顾客到店等待</h6>
+      <div class="target-flow">
+        <span class="target-from">40 %</span>
+        <span class="target-arrow">→</span>
+        <span class="target-to">&lt; 10 %</span>
+      </div>
+      <p class="note">通过座位预占机制与实时配额校正实现</p>
+    </div>
+    <div class="target-col">
+      <h6>指标 03 · 高峰流失率</h6>
+      <div class="target-flow">
+        <span class="target-from">23 %</span>
+        <span class="target-arrow">→</span>
+        <span class="target-to">&lt; 10 %</span>
+      </div>
+      <p class="note">线上预约 + 线下取号双通道分流</p>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== SOLUTION ====================== -->
+<section class="solution" id="solution">
+  <div class="section-num">06 / 解决方案</div>
+  <h2 class="section-title">一条数据流，<br>四个<em>角色协同</em>。</h2>
+  <p class="section-lead cjk-lead">把店员从"传话筒"中解放出来：让 AI Agent 接住所有标准化流程，店员只需处理异常 — 这是我们设计 Hand in House 数智系统的核心哲学。</p>
+
+  <!-- Workflow diagram -->
+  <div class="workflow">
+    <div class="workflow-head">
+      <h3>数据工作流 · Data Flow</h3>
+      <div class="meta">SOURCES · PROCESSING · OUTPUTS</div>
+    </div>
+
+    <div class="workflow-diagram">
+      <div class="wf-node">
+        <div class="icon">01</div>
+        <h5>数据来源</h5>
+        <p>微信预约咨询<br>门店客流登记<br>第三方平台券码</p>
+      </div>
+
+      <div class="wf-arrow">→<span>采集</span></div>
+
+      <div class="wf-node center">
+        <div class="icon">AI</div>
+        <h5>智能预约 Agent</h5>
+        <p>自动展示可预约时段 · 双队列分流调度 · 推送到店提醒 · 实时配额校正</p>
+      </div>
+
+      <div class="wf-arrow">→<span>输出</span></div>
+
+      <div class="wf-node">
+        <div class="icon">03</div>
+        <h5>结果去向</h5>
+        <p>顾客端：自动提醒<br>店员端：异常处理<br>店长端：数智看板</p>
+      </div>
+    </div>
+
+    <div class="workflow-footer">
+      <div class="wf-feat">
+        <div class="dot"></div>
+        <div>
+          <h6>店员角色转变</h6>
+          <p>从"传话筒"变为"异常处理者"，仅介入改期、插队、特殊需求</p>
+        </div>
+      </div>
+      <div class="wf-feat">
+        <div class="dot"></div>
+        <div>
+          <h6>数据闭环</h6>
+          <p>采集 → 处理 → 可视化 → 预警 → 优化，五段贯通无信息黑洞</p>
+        </div>
+      </div>
+      <div class="wf-feat">
+        <div class="dot"></div>
+        <div>
+          <h6>双队列隔离</h6>
+          <p>线上预约池 70% + 线下手环池 30%，互不占用且空闲互补</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Function modules -->
+  <div class="modules">
+    <div class="modules-tabs">
+      <div class="modules-tab active">
+        <span class="small">C-END · 顾客侧</span>
+        用户端功能架构
+      </div>
+      <div class="modules-tab active" style="margin-left:auto">
+        <span class="small">B-END · 商家侧</span>
+        商家端功能架构
+      </div>
+    </div>
+
+    <div class="modules-content">
+      <!-- C-end -->
+      <div class="module-side">
+        <h3><span class="num">C / 01</span> 排队叫号 & 时段预约</h3>
+        <div class="module-item">
+          <h4>双队列分流 <span class="tag">线上+线下</span></h4>
+          <ul>
+            <li>线上小程序 + 线下设备两套独立排队池</li>
+            <li>号源渠道完全分隔，互不占用</li>
+            <li>双队列空闲互补，提升工位利用率</li>
+          </ul>
+        </div>
+        <div class="module-item">
+          <h4>时段切片预约 <span class="tag">1h/2h/全天</span></h4>
+          <ul>
+            <li>按小时拆分营业时段为最小预约单元</li>
+            <li>支持连续多时段锁定（2小时/半天/全天）</li>
+            <li>长时订单自动扣除多时段配额，杜绝假性可约</li>
+            <li>优先级排序：全天 ＞ 2小时 ＞ 1小时</li>
+          </ul>
+        </div>
+        <div class="module-item">
+          <h4>实时等待预测 <span class="tag">AI 调度</span></h4>
+          <p>系统实时测算工位空闲与释放时间，动态校正等待时长；过号订单自动排入原渠道队尾。</p>
+        </div>
+
+        <h3 style="margin-top:32px"><span class="num">C / 02</span> 拼豆图纸图库</h3>
+        <div class="module-item">
+          <h4>消费解锁分享机制 <span class="tag">私密</span></h4>
+          <ul>
+            <li>预定时上传图纸默认私密锁定，仅本人可见</li>
+            <li>订单完成消费履约后，自动开放分享权限</li>
+            <li>支持微信分享 + 生成海报</li>
+            <li>取消、过期、未履约订单的图纸禁止外分享</li>
+          </ul>
+        </div>
+        <div class="module-item">
+          <h4>图纸自动归档</h4>
+          <p>已完成消费的订单图纸自动归档，用户可在个人历史记录中永久回看查阅。</p>
+        </div>
+      </div>
+
+      <!-- B-end -->
+      <div class="module-side">
+        <h3><span class="num">B / 01</span> 数据看板（含 AI 智能分析）</h3>
+        <div class="module-item">
+          <h4>七大核心指标 <span class="tag b">实时</span></h4>
+          <ul>
+            <li>今日取号量（含线上/线下细分）</li>
+            <li>今日营收 · 今日客流</li>
+            <li>大桌组队率 · 大桌利用率</li>
+            <li>过号弃单率 · 券核销率</li>
+          </ul>
+        </div>
+        <div class="module-item">
+          <h4>AI 经营日报 <span class="tag b">API 接入</span></h4>
+          <p>调用 LLM API，每日自动生成经营总结 — 含套餐热度分析、客流拥堵预警、运营优化建议，支持一键复制文案。</p>
+        </div>
+
+        <h3 style="margin-top:32px"><span class="num">B / 02</span> 座位 & 队列管理</h3>
+        <div class="module-item">
+          <h4>双队列实时调度 <span class="tag b">叫号/跳过/暂停</span></h4>
+          <p>线上小程序队列与线下硬件队列独立看板，分别支持叫号、跳过、暂停操作。</p>
+        </div>
+        <div class="module-item">
+          <h4>座位状态看板 <span class="tag b">16工位</span></h4>
+          <p>空闲 / 占用 / 锁定 / 组队中 — 四态可视化，店员可直接释放或预占。</p>
+        </div>
+
+        <h3 style="margin-top:32px"><span class="num">B / 03</span> 订单 & 大桌组队管理</h3>
+        <div class="module-item">
+          <h4>组队抢占时效 <span class="tag b">10 分钟</span></h4>
+          <p>大桌组队 10 分钟内未凑齐人数自动释放座位，店员可一键撤销组队、强制释放。</p>
+        </div>
+
+        <h3 style="margin-top:32px"><span class="num">B / 04</span> 全局风控配置</h3>
+        <div class="module-item">
+          <h4>违规阈值 + 冻结管理</h4>
+          <ul>
+            <li>月度违规阈值可配（默认 3 次）</li>
+            <li>同行人实名验证拦截虚假占座（85% 拦截率）</li>
+            <li>自主取消额度月限 3 次，超额冻结</li>
+            <li>违规账号一键解冻</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dashboard preview - 3 dimensions -->
+  <div class="dashboard-preview">
+    <h3>数智服务看板 · 3 个监控维度（针对该痛点最重要）</h3>
+
+    <div class="dim-grid">
+      <div class="dim-card">
+        <div class="num">DIM · 01</div>
+        <h5>预约时段占用率</h5>
+        <div class="chart">
+          <div class="bar" style="height:40%"></div>
+          <div class="bar" style="height:55%"></div>
+          <div class="bar" style="height:72%"></div>
+          <div class="bar" style="height:88%"></div>
+          <div class="bar" style="height:95%"></div>
+          <div class="bar" style="height:78%"></div>
+          <div class="bar" style="height:62%"></div>
+          <div class="bar" style="height:48%"></div>
+          <div class="bar" style="height:34%"></div>
+        </div>
+        <p>柱状图按小时呈现。</p>
+        <div class="why">→ 识别高峰时段，提前调配人力，避免撞约。</div>
+      </div>
+
+      <div class="dim-card">
+        <div class="num">DIM · 02</div>
+        <h5>顾客平均等待时长</h5>
+        <div class="chart line">
+          <svg class="chart-svg" viewBox="0 0 100 50" preserveAspectRatio="none">
+            <path d="M0,30 L14,22 L28,28 L42,15 L56,20 L70,10 L84,15 L100,8" stroke="#ee5a24" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M0,30 L14,22 L28,28 L42,15 L56,20 L70,10 L84,15 L100,8 L100,50 L0,50 Z" fill="#ee5a24" fill-opacity="0.12"/>
+          </svg>
+        </div>
+        <p>折线图按天呈现。</p>
+        <div class="why">→ 监测排队体验，倒逼预约与座位匹配优化。</div>
+      </div>
+
+      <div class="dim-card">
+        <div class="num">DIM · 03</div>
+        <h5>顾客流失预警</h5>
+        <div style="height:80px;margin:18px 0;display:flex;align-items:center;justify-content:center;background:rgba(238,90,36,.08);border:1px dashed rgba(238,90,36,.4);border-radius:4px">
+          <div style="text-align:center">
+            <div style="font-family:var(--display);font-weight:700;font-size:28px;color:var(--orange);line-height:1">⚠ 3+</div>
+            <div style="font-family:var(--mono);font-size:9px;letter-spacing:.15em;color:rgba(250,246,239,.6);margin-top:4px">RED ALERT</div>
+          </div>
+        </div>
+        <p>指标卡 + 红点告警。</p>
+        <div class="why">→ 当日累计流失超 3 组自动告警，及时干预。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== MVP DEMO ====================== -->
+<section class="mvp" id="mvp">
+  <div class="section-num">07 / MVP 演示 · 为商家解决了什么</div>
+  <h2 class="section-title">把店长从<em>"账本经营"</em>，<br>带进<span class="orange">数据经营</span>时代。</h2>
+  <p class="section-lead cjk-lead">数字企业的本质不是给顾客一个 APP，而是<strong style="color:var(--ink);font-style:normal">让经营者拥有数据视野与 AI 副驾</strong>。我们的 MVP 把店长每天最焦虑的六件事 — 客流、营收、队列、座位、套餐、决策 — 全部交还给数据。</p>
+
+  <!-- ============ 为商家解决了什么 ============ -->
+  <div class="merchant-value">
+    <div class="mv-card">
+      <span class="icon-bg">01</span>
+      <div class="mv-num">Outcome · 01</div>
+      <div class="mv-stat">↓ 70<span class="unit">%</span></div>
+      <h4>人力解放<br>店员回归核心岗位</h4>
+      <p>预约处理耗时从 2 小时降至 20 分钟，相当于每天为门店释放 0.18 个人/天的有效工时。店员不再做"传话筒"，回到教学指导与销售。</p>
+    </div>
+
+    <div class="mv-card">
+      <span class="icon-bg">02</span>
+      <div class="mv-num">Outcome · 02</div>
+      <div class="mv-stat">7<span class="unit">大指标</span></div>
+      <h4>实时驾驶舱<br>从拍脑袋到看数据</h4>
+      <p>今日客流、营收、取号量、组队率、利用率、弃单率、核销率 — 七大经营核心指标实时刷新，店长无需再翻聊天记录估算。</p>
+    </div>
+
+    <div class="mv-card">
+      <span class="icon-bg">03</span>
+      <div class="mv-num">Outcome · 03</div>
+      <div class="mv-stat">AI<span class="unit"> 副驾</span></div>
+      <h4>AI 经营日报<br>每日自动总结分析</h4>
+      <p>接入大模型 API，每日自动产出：经营数据概览、套餐热度排行、客流拥堵预警、运营优化建议、当日经营总结，支持一键复制文案。</p>
+    </div>
+
+    <div class="mv-card">
+      <span class="icon-bg">04</span>
+      <div class="mv-num">Outcome · 04</div>
+      <div class="mv-stat">85<span class="unit">%</span></div>
+      <h4>风控保障<br>虚假占座智能拦截</h4>
+      <p>同行人实名验证 + 月度违规阈值 + 自主取消额度限制三层风控，拦截 85% 虚假占座行为，黄牛与脚本无处遁形。</p>
+    </div>
+
+    <div class="mv-card">
+      <span class="icon-bg">05</span>
+      <div class="mv-num">Outcome · 05</div>
+      <div class="mv-stat">双队列</div>
+      <h4>资源不再错配<br>线上线下分流</h4>
+      <p>线上预约池 70% + 线下手环池 30%，独立计数互不占用。彻底解决"线上空号线下排队"或"线上满号线下空转"的资源错配难题。</p>
+    </div>
+
+    <div class="mv-card">
+      <span class="icon-bg">06</span>
+      <div class="mv-num">Outcome · 06</div>
+      <div class="mv-stat">↓ 15<span class="unit">pp</span></div>
+      <h4>流失率治理<br>直接转化坪效</h4>
+      <p>高峰流失率从 23% 降至 8%，按周末日均 18 组客流测算 — 每周末多服务 ~3 组，直接对应 ¥300-¥500/周末的增量营收。</p>
+    </div>
+  </div>
+
+  <!-- ============ AI Daily Summary Spotlight ============ -->
+  <div class="ai-spotlight">
+    <div class="ai-spotlight-left">
+      <div class="tag">FEATURE SPOTLIGHT · 核心亮点</div>
+      <h3>AI 经营日报 —<br>店长的<em>"数字员工"</em>。</h3>
+      <p class="desc">每天闭店后自动生成的智能经营总结。它读得懂数据、写得出文案、给得出建议 — 让一家手作小店第一次拥有"管理咨询级"的日报能力，无需聘请运营顾问。</p>
+
+      <div class="specs">
+        <div class="spec-row">
+          <div class="k">技术栈</div>
+          <div class="v">Anthropic Claude API · Sonnet 4</div>
+        </div>
+        <div class="spec-row">
+          <div class="k">触发时机</div>
+          <div class="v">每日 22:00 闭店后 / 手动浮窗按钮</div>
+        </div>
+        <div class="spec-row">
+          <div class="k">输出模块</div>
+          <div class="v">概览 · 热度 · 预警 · 建议 · 总结</div>
+        </div>
+        <div class="spec-row">
+          <div class="k">输出形态</div>
+          <div class="v">结构化卡片 + 一键复制文案</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ai-spotlight-right">
+      <div class="ai-report-head">
+        <div class="title"><span class="icon">AI</span> 滴爱歪 · 经营日报 #138</div>
+        <div class="date">2026.05.08 · 22:00</div>
+      </div>
+
+      <div class="ai-block">
+        <div class="bt">📊 当日经营数据概览</div>
+        <p>今日客流 <strong>168 人</strong>（<span class="hl">↑12%</span>），客单价约 <strong>¥31</strong>，符合低价套餐定位；线上取号占比 <strong>60%</strong>，渠道表现稳定；券核销率 <strong>68.5%</strong>（<span class="hl">↑4%</span>），核销转化持续改善。</p>
+      </div>
+
+      <div class="ai-block">
+        <div class="bt">🔥 套餐热度排行分析</div>
+        <p><strong>亲子 DIY 套餐</strong>今日已购 <span class="hl">85 份</span>，核销率 73%，为今日<strong>爆款套餐</strong>，建议增加该套餐的推广力度。<strong>双人同行套餐</strong>已购 28 份，相对较低，可考虑推出限时优惠刺激销量。</p>
+      </div>
+
+      <div class="ai-block">
+        <div class="bt">⚠️ 客流拥堵预警</div>
+        <p>根据当前已购量与座位时段匹配分析，<span class="hl">14:00–16:00 时段</span>预计将出现客流高峰，建议提前调配人员与座位资源。</p>
+      </div>
+
+      <div class="ai-block">
+        <div class="bt">💡 运营优化建议</div>
+        <p><strong>1. 配额调整：</strong>建议将线上队列配额提升至 <span class="hl">65%</span>。<strong>2. 大桌规则：</strong>当前大桌利用率 78.2% 较高，可增加 1-2 张大桌。<strong>3. 引流方向：</strong>建议在抖音平台加大亲子 DIY 套餐的推广投放。</p>
+        <div class="ai-copy-btn">📋 一键复制总结文案 →</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ Live Demo CTA ============ -->
+  <div class="mvp-cta">
+    <div class="mvp-cta-text">
+      <div class="pre">Live Prototype · 在线演示</div>
+      <h3>拼豆 DIY · 综合平台 V3.0</h3>
+      <p>整合 C 端 + B 端双视角，支持营业时段、队列配额、大桌组队、风控阈值全局配置，AI 经营日报每日自动生成。两端通过顶部一键切换，便于评委、店长、店员同窗口对比体验。</p>
+    </div>
+    <a class="mvp-cta-btn" href="#" onclick="alert('请在团队提供的源代码或本地副本中打开 拼豆DIY·综合平台.html 进行体验');return false;">
+      打开演示
+      <span class="arrow">↗</span>
+    </a>
+  </div>
+
+  <!-- ============ Equal-sized Scrollable Phone Mockups ============ -->
+  <div class="mvp-screens">
+
+    <!-- ========== B端 (主) ========== -->
+    <div class="mvp-screen">
+      <div class="mvp-screen-head">
+        <h4>B 端 · 商家侧 · <em style="font-family:var(--display);font-style:italic;color:var(--purple);font-weight:500">主视角</em></h4>
+        <div class="badge b">Merchant Dashboard</div>
+      </div>
+
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="phone-notch"></div>
+          <div class="phone-scroll">
+
+            <!-- top nav -->
+            <div class="mock-b-topnav">
+              <div class="tt-wrap">
+                <div class="menu-ic">☰</div>
+                <div class="tt">数据看板</div>
+              </div>
+              <div class="av">店</div>
+            </div>
+
+            <!-- 7 core stats -->
+            <div class="mock-b-grid">
+              <div class="mock-b-stat p">
+                <div class="l">👥 今日客流</div>
+                <div class="v">168</div>
+                <div class="c">↑ +12%</div>
+              </div>
+              <div class="mock-b-stat s">
+                <div class="l">💰 今日营收</div>
+                <div class="v">¥5,280</div>
+                <div class="c">↑ +8%</div>
+              </div>
+              <div class="mock-b-stat">
+                <div class="l">🎫 取号量</div>
+                <div class="v" style="color:#333">186</div>
+                <div class="c" style="color:#f44336">↓ -3%</div>
+              </div>
+              <div class="mock-b-stat">
+                <div class="l">🪑 组队率</div>
+                <div class="v" style="color:#333">32.5%</div>
+                <div class="c">↑ +5%</div>
+              </div>
+              <div class="mock-b-stat">
+                <div class="l">📊 利用率</div>
+                <div class="v" style="color:#333">78.2%</div>
+                <div class="c">↑ +2%</div>
+              </div>
+              <div class="mock-b-stat">
+                <div class="l">✅ 核销率</div>
+                <div class="v" style="color:#333">68.5%</div>
+                <div class="c">↑ +4%</div>
+              </div>
+            </div>
+
+            <!-- AI Daily Summary card -->
+            <div class="mock-b-ai-card">
+              <div class="ai-hd">
+                <div class="nm">🤖 AI 经营日报 <span class="bt">每日自动</span></div>
+                <div class="dt">22:00 已生成</div>
+              </div>
+              <div class="ai-li">客流 <b>168</b> 人（↑12%），符合低价套餐定位</div>
+              <div class="ai-li"><b>亲子 DIY 套餐</b>为今日爆款（已购 85）</div>
+              <div class="ai-li">14:00–16:00 时段<b>预警客流高峰</b></div>
+              <div class="ai-li">建议线上配额提升至 <b>65%</b></div>
+              <div style="font-size:9px;margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.2);text-align:right">📋 一键复制 →</div>
+            </div>
+
+            <!-- 7day revenue trend -->
+            <div class="mock-b-chart">
+              <div class="ttl">💰 7日营收趋势 · 最高 ¥5,280</div>
+              <svg viewBox="0 0 100 50" preserveAspectRatio="none">
+                <path d="M0,40 L16,30 L33,35 L50,18 L66,24 L83,10 L100,12" stroke="#667eea" stroke-width="2" fill="none" stroke-linecap="round"/>
+                <path d="M0,40 L16,30 L33,35 L50,18 L66,24 L83,10 L100,12 L100,50 L0,50 Z" fill="#667eea" fill-opacity="0.12"/>
+                <circle cx="100" cy="12" r="2.5" fill="#667eea"/>
+              </svg>
+            </div>
+
+            <!-- 第三方套餐已购量 -->
+            <div class="mock-b-section-ttl">
+              <span>🎫 第三方套餐·当日已购量</span>
+              <span class="more">详情 ›</span>
+            </div>
+            <div class="mock-b-pkg">
+              <div class="pk-hd">
+                <div class="pk-nm">🦘 单人1小时拼豆体验</div>
+                <div class="pk-pl">美团</div>
+              </div>
+              <div class="pk-stats">
+                <div><b style="color:#f44336">42</b>已购</div>
+                <div><b style="color:#4caf50">28</b>核销</div>
+                <div><b style="color:#ff9800">8</b>待到店</div>
+              </div>
+              <div class="pk-bar"><div style="width:67%"></div></div>
+            </div>
+            <div class="mock-b-pkg">
+              <div class="pk-hd">
+                <div class="pk-nm">🎵 单人全天不限时套餐</div>
+                <div class="pk-pl">抖音</div>
+              </div>
+              <div class="pk-stats">
+                <div><b style="color:#f44336">85</b>已购</div>
+                <div><b style="color:#4caf50">62</b>核销</div>
+                <div><b style="color:#ff9800">15</b>待到店</div>
+              </div>
+              <div class="pk-bar"><div style="width:73%"></div></div>
+            </div>
+
+            <!-- 双队列 -->
+            <div class="mock-b-section-ttl">
+              <span>📞 双队列实时调度</span>
+              <span class="more">叫号 ›</span>
+            </div>
+            <div class="mock-b-queue">
+              <div class="qh">
+                <span>📱 线上小程序队列</span>
+                <span class="tag on">实时</span>
+              </div>
+              <div class="qn">A052</div>
+              <div class="qs">
+                <div>等待<b>8人</b></div>
+                <div>已服务<b>44</b></div>
+                <div>均时<b>12min</b></div>
+              </div>
+            </div>
+            <div class="mock-b-queue">
+              <div class="qh">
+                <span>🏪 线下硬件队列</span>
+                <span class="tag off">实时</span>
+              </div>
+              <div class="qn" style="color:#ff9800">B031</div>
+              <div class="qs">
+                <div>等待<b>5人</b></div>
+                <div>已服务<b>26</b></div>
+                <div>均时<b>8min</b></div>
+              </div>
+            </div>
+
+            <!-- 月度图纸排行 -->
+            <div class="mock-b-section-ttl">
+              <span>🔥 月度热门图纸 TOP5</span>
+              <span class="more">全部 ›</span>
+            </div>
+            <div class="mock-b-rank">
+              <div class="mock-b-rank-row">
+                <div class="rk g">1</div>
+                <div class="em">🐱</div>
+                <div class="nm">可爱小猫咪</div>
+                <div class="ct">预约128</div>
+              </div>
+              <div class="mock-b-rank-row">
+                <div class="rk s">2</div>
+                <div class="em">🌸</div>
+                <div class="nm">樱花小熊</div>
+                <div class="ct">预约105</div>
+              </div>
+              <div class="mock-b-rank-row">
+                <div class="rk b">3</div>
+                <div class="em">🦄</div>
+                <div class="nm">独角兽</div>
+                <div class="ct">预约98</div>
+              </div>
+              <div class="mock-b-rank-row">
+                <div class="rk n">4</div>
+                <div class="em">🐰</div>
+                <div class="nm">垂耳兔</div>
+                <div class="ct">预约82</div>
+              </div>
+              <div class="mock-b-rank-row">
+                <div class="rk n">5</div>
+                <div class="em">🏰</div>
+                <div class="nm">迪士尼城堡</div>
+                <div class="ct">预约76</div>
+              </div>
+            </div>
+            <div style="height:40px"></div>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="phone-hint">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span>SCROLL TO EXPLORE</span>
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      </div>
+
+      <div class="mvp-features">
+        <h5>商家侧 · 核心功能验证</h5>
+        <ul>
+          <li><span class="check">✓</span><span><strong>7 大核心指标</strong>实时刷新（客流/营收/取号/组队/利用/弃单/核销）</span></li>
+          <li><span class="check">✓</span><span><strong>AI 经营日报</strong>：每日自动总结 + 优化建议 + 一键复制文案</span></li>
+          <li><span class="check">✓</span><span><strong>双队列调度</strong>：线上 / 线下独立看板，叫号、跳过、暂停</span></li>
+          <li><span class="check">✓</span><span><strong>套餐已购量看板</strong>：核销转化追踪 + 销售趋势 + 数据导出</span></li>
+          <li><span class="check">✓</span><span><strong>大桌组队管理</strong>：10 分钟时效倒计时 + 一键撤销/释放</span></li>
+          <li><span class="check">✓</span><span><strong>图纸审核</strong>：待审 / 已通过 / 已下架 / 已归档四态闭环</span></li>
+          <li><span class="check">✓</span><span><strong>全局风控</strong>：营业时段 · 队列配额 · 违规阈值 · 账号冻结</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ========== C端 (辅) ========== -->
+    <div class="mvp-screen">
+      <div class="mvp-screen-head">
+        <h4>C 端 · 顾客侧 · <em style="font-family:var(--display);font-style:italic;color:var(--orange);font-weight:500">辅视角</em></h4>
+        <div class="badge">User APP</div>
+      </div>
+
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="phone-notch"></div>
+          <div class="phone-scroll">
+
+            <div class="mock-c-header">
+              <div class="mock-c-logo">🧩</div>
+              <div class="mock-c-name">滴爱歪·Hand in House</div>
+              <div class="mock-c-hours">营业中 10:00–22:00</div>
+            </div>
+
+            <div class="mock-c-banner">🎉 新店开业 全场8折</div>
+
+            <div class="mock-c-funcs">
+              <div class="mock-c-func"><div class="ic" style="background:#fff3e0">📚</div><div class="lb">图纸图库</div></div>
+              <div class="mock-c-func"><div class="ic" style="background:#e3f2fd">🎫</div><div class="lb">一键叫号</div></div>
+              <div class="mock-c-func"><div class="ic" style="background:#e8f5e9">📅</div><div class="lb">时段预约</div></div>
+              <div class="mock-c-func"><div class="ic" style="background:#f3e5f5">🪑</div><div class="lb">选座组队</div></div>
+              <div class="mock-c-func"><div class="ic" style="background:#e0f2f1">✅</div><div class="lb">券码核销</div></div>
+              <div class="mock-c-func"><div class="ic" style="background:#fce4ec">🏷️</div><div class="lb">我的券包</div></div>
+            </div>
+
+            <div class="mock-c-section-title"><span>📅 今日可预约时段</span><span class="more">查看全部 ›</span></div>
+            <div class="mock-c-slot"><div class="time">10:00</div><div class="info"><div class="h4">拼豆体验 · 1h</div>已购42份 · 剩余3工位</div><div class="btn">预约</div></div>
+            <div class="mock-c-slot"><div class="time">11:00</div><div class="info"><div class="h4">创意拼画 · 2h</div>已购28份 · 剩余6工位</div><div class="btn">预约</div></div>
+            <div class="mock-c-slot"><div class="time">14:00</div><div class="info"><div class="h4">亲子DIY · 2h</div>已购85份 · 剩余1工位</div><div class="btn">预约</div></div>
+            <div class="mock-c-slot"><div class="time">16:00</div><div class="info"><div class="h4">大桌组队 · 半天</div>已购12份 · 剩余2大桌</div><div class="btn" style="background:#667eea">选座</div></div>
+            <div class="mock-c-slot"><div class="time">19:00</div><div class="info"><div class="h4">创意拼画 · 2h</div>已购18份 · 剩余9工位</div><div class="btn">预约</div></div>
+
+            <!-- 大桌组队 card -->
+            <div class="mock-c-section-title"><span>🪑 大桌组队 · D1号桌</span><span class="more">详情 ›</span></div>
+            <div style="margin:0 12px 8px;padding:12px;background:#fff;border-radius:8px;box-shadow:0 1px 6px rgba(0,0,0,.06);border:1px solid #e8e3ff">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+                <div style="width:30px;height:30px;background:#e3f2fd;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px">😊</div>
+                <div style="flex:1">
+                  <div style="font-size:10px;font-weight:500;color:#333">张小明 发起组队</div>
+                  <div style="font-size:8px;color:#999;margin-top:1px">亲子DIY · 需4人</div>
+                </div>
+                <div style="font-size:9px;color:#ff9800;font-weight:600">3/4人</div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px">
+                <span style="padding:2px 7px;background:#f0f4ff;color:#667eea;font-size:8px;border-radius:8px">😊 张小明</span>
+                <span style="padding:2px 7px;background:#f0f4ff;color:#667eea;font-size:8px;border-radius:8px">🌸 李小花</span>
+                <span style="padding:2px 7px;background:#f0f4ff;color:#667eea;font-size:8px;border-radius:8px">🦄 王小明</span>
+                <span style="padding:2px 7px;background:#fff3e0;color:#ff9800;font-size:8px;border-radius:8px">+1 加入</span>
+              </div>
+              <div style="height:4px;background:#eee;border-radius:2px;overflow:hidden"><div style="width:75%;height:100%;background:linear-gradient(90deg,#667eea,#764ba2)"></div></div>
+              <div style="font-size:8px;color:#ff9800;margin-top:6px">⏰ 8 分钟后释放，还差 1 人</div>
+            </div>
+
+            <!-- 热门图纸 -->
+            <div class="mock-c-section-title"><span>🔥 热门图纸推荐</span><span class="more">查看全部 ›</span></div>
+            <div style="display:flex;gap:8px;padding:0 12px 10px;overflow-x:auto">
+              <div style="min-width:80px;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.05);flex-shrink:0">
+                <div style="width:80px;height:80px;background:#e8f5e9;display:flex;align-items:center;justify-content:center;font-size:32px">🐱</div>
+                <div style="padding:6px"><div style="font-size:9px;font-weight:500;color:#333;margin-bottom:2px">小猫咪</div><div style="display:flex;gap:2px"><span style="font-size:7px;padding:1px 4px;background:#e8f5e9;color:#4caf50;border-radius:3px">简单</span></div></div>
+              </div>
+              <div style="min-width:80px;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.05);flex-shrink:0">
+                <div style="width:80px;height:80px;background:#fff3e0;display:flex;align-items:center;justify-content:center;font-size:32px">🌸</div>
+                <div style="padding:6px"><div style="font-size:9px;font-weight:500;color:#333;margin-bottom:2px">樱花小熊</div><div style="display:flex;gap:2px"><span style="font-size:7px;padding:1px 4px;background:#fff3e0;color:#ff9800;border-radius:3px">中等</span></div></div>
+              </div>
+              <div style="min-width:80px;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.05);flex-shrink:0">
+                <div style="width:80px;height:80px;background:#e3f2fd;display:flex;align-items:center;justify-content:center;font-size:32px">🦄</div>
+                <div style="padding:6px"><div style="font-size:9px;font-weight:500;color:#333;margin-bottom:2px">独角兽</div><div style="display:flex;gap:2px"><span style="font-size:7px;padding:1px 4px;background:#ffebee;color:#f44336;border-radius:3px">困难</span></div></div>
+              </div>
+            </div>
+
+            <!-- 公告 -->
+            <div style="margin:0 12px 12px;background:#fff;border-radius:8px;padding:10px 12px;display:flex;align-items:center;gap:8px">
+              <span style="font-size:14px">📢</span>
+              <div style="font-size:9px;color:#666;line-height:1.4">【公告】五一假期营业时间调整 9:00-23:00，大桌组队 3 人同行享 8 折</div>
+            </div>
+            <div style="height:40px"></div>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="phone-hint">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span>SCROLL TO EXPLORE</span>
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      </div>
+
+      <div class="mvp-features">
+        <h5>顾客侧 · 核心功能验证</h5>
+        <ul>
+          <li><span class="check">✓</span><span><strong>一键叫号</strong>：现场快速领号 + 未来时段预约双模式</span></li>
+          <li><span class="check">✓</span><span><strong>多时块预约</strong>：1h/2h/全天连续锁定，杜绝假性可约</span></li>
+          <li><span class="check">✓</span><span><strong>大桌组队</strong>：实名验证 + 10 分钟抢占时效</span></li>
+          <li><span class="check">✓</span><span><strong>图纸归档</strong>：消费解锁分享，未履约图纸私密</span></li>
+          <li><span class="check">✓</span><span><strong>券码核销</strong>：扫码 + 手动双通道核销，统计实时</span></li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ====================== REFLECTION ====================== -->
+<section class="reflect" id="reflect">
+  <div class="section-num">08 / 反思与迭代</div>
+  <h2 class="section-title">一次<em>世界咖啡</em>研讨，<br>把方案推倒重来。</h2>
+  <p class="section-lead cjk-lead">原方案"强线上预约 + 超时即过号"被旅行者一句"不够人道主义"点醒。我们承认偏差、采纳建议，把生硬的规则改造为弹性容错 — 这才是 MVP 真正成熟的拐点。</p>
+
+  <div class="reflect-grid">
+    <div class="reflect-col">
+      <h3>世界咖啡桌上的关键洞察 <span class="small">5 INSIGHTS</span></h3>
+      <div class="insight-list">
+        <div class="insight-item">
+          <div class="insight-num">01</div>
+          <div>
+            <h5>数据闭环很关键</h5>
+            <p>从数据采集 → 智能处理 → 看板可视化，形成可监控、可预警、可优化的工作流，用数据驱动决策，而非经验管理。</p>
+          </div>
+        </div>
+        <div class="insight-item">
+          <div class="insight-num">02</div>
+          <div>
+            <h5>异常处理是店员核心</h5>
+            <p>正常预约由系统自动化，店员只在改期、插队、特殊需求时介入 — 人机分工清晰，流程更顺滑。</p>
+          </div>
+        </div>
+        <div class="insight-item">
+          <div class="insight-num">03</div>
+          <div>
+            <h5>流失预警从"事后"变"实时"</h5>
+            <p>超 3 组立即红点提醒，店长当场调整，把损失堵在发生前，而不是月底才发现亏了多少。</p>
+          </div>
+        </div>
+        <div class="insight-item">
+          <div class="insight-num">04</div>
+          <div>
+            <h5>号源池必须隔离</h5>
+            <p>线上预约 70% + 线下手环 30%，独立计数、互不占用，避免"线上空号、线下排队"或"线上满号、线下空转"的资源错配。</p>
+          </div>
+        </div>
+        <div class="insight-item">
+          <div class="insight-num">05</div>
+          <div>
+            <h5>容错与人道主义</h5>
+            <p>容错机制满足 80% 顾客延时需求，搭配积分/优惠券/免费加时三选一补偿；不强制线上、保留线下弹性。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reflect-col">
+      <h3>方案修改清单 <span class="small">3 BIG CHANGES</span></h3>
+      <div class="insight-list">
+        <div class="insight-item">
+          <div class="insight-num" style="color:var(--orange)">△</div>
+          <div>
+            <h5>从"强线上"到"号源池隔离"</h5>
+            <p>原方案：完全线上预约，拒绝线下到店直接入座。<br>
+            <strong style="color:var(--purple)">→ 改为：</strong>每日号段拆分为 70% 线上预约池 + 30% 线下手环池，互不占用；线下满号时引导现场预约 30 分钟后的线上号并赠饮品。</p>
+          </div>
+        </div>
+        <div class="insight-item">
+          <div class="insight-num" style="color:var(--orange)">△</div>
+          <div>
+            <h5>从"超时即过号"到"容错座 + 三选一补偿"</h5>
+            <p>原方案：顾客超时直接清场。<br>
+            <strong style="color:var(--purple)">→ 改为：</strong>设置容错座位（总桌数的 10%），超时 ≤ 15 分钟移至容错座继续使用；超出后自动发放"积分 + 优惠券 + 免费加时卡"三选一补偿。</p>
+          </div>
+        </div>
+        <div class="insight-item">
+          <div class="insight-num" style="color:var(--orange)">△</div>
+          <div>
+            <h5>从"过号即清"到"一键加时"</h5>
+            <p>原方案：未考虑延时需求。<br>
+            <strong style="color:var(--purple)">→ 改为：</strong>预约时段结束前 5 分钟可申请免费加时 10 分钟（每日限 1 次），系统自动检测后续预约冲突 — 无冲突自动批准、有冲突推送容错座/补偿券。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Before / After Compare -->
+  <div class="compare-section">
+    <h3>核心规则对比</h3>
+    <div class="sub">RULE EVOLUTION · BEFORE & AFTER</div>
+
+    <div class="compare-grid">
+      <div class="compare-col before">
+        <div class="tag">Before · 原方案</div>
+        <h4>强线上预约制 + 超时即过号</h4>
+        <p>追求效率最大化，但牺牲了"非小程序用户""临时起意游客""超时 5 分钟的迟到者" — 这三类合计占总客流的近 30%。流失率反而可能上升。</p>
+      </div>
+      <div class="compare-arrow">▶</div>
+      <div class="compare-col after">
+        <div class="tag">After · 修改后</div>
+        <h4>双队列隔离 + 容错 + 一键加时</h4>
+        <p>实现了"预约优先、但不拒绝线下"的柔性分流，既保住效率优势，又降低了强制线上流失的客群。数据可清晰区分两种客流的转化率与满意度。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== IMPACT ====================== -->
+<section class="impact" id="impact">
+  <div class="section-num">09 / 预期效果</div>
+  <h2 class="section-title">把<em>三组数字</em>，<br>变成 <span class="orange">真实可感的改变</span>。</h2>
+
+  <div class="impact-statement">
+    我们不承诺"颠覆行业"。我们只承诺：在 2026 年 6 月 30 日前，<span class="h">让滴爱歪的店员每天多出 1.5 小时</span> 陪伴顾客手作 — <span class="h">让 4 组顾客中不再有 1 组因排队混乱而离开</span> — <span class="h">让"约了等于没约"的信任崩塌彻底消失</span>。
+  </div>
+
+  <div class="impact-metrics">
+    <div class="impact-metric">
+      <div class="label">店员预约耗时</div>
+      <div class="from-to">
+        <span class="from">2 h</span>
+        <span class="arr">→</span>
+        <span class="to">20 min</span>
+      </div>
+      <div class="desc">每天释放 1.5–1.7 小时，相当于 0.18 个人/天的有效工时被还给核心教学。</div>
+      <div class="delta">↓70%</div>
+    </div>
+
+    <div class="impact-metric">
+      <div class="label">预约顾客到店等待</div>
+      <div class="from-to">
+        <span class="from">40%</span>
+        <span class="arr">→</span>
+        <span class="to">5%</span>
+      </div>
+      <div class="desc">通过座位预占机制 + 实时配额校正，让"预约"真正等于"到店即入座"。</div>
+      <div class="delta">↓35pp</div>
+    </div>
+
+    <div class="impact-metric">
+      <div class="label">高峰流失率</div>
+      <div class="from-to">
+        <span class="from">23%</span>
+        <span class="arr">→</span>
+        <span class="to">8%</span>
+      </div>
+      <div class="desc">线上 + 线下双通道分流，搭配实时等待时长显示与改期建议。</div>
+      <div class="delta">↓15pp</div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== TEAM ====================== -->
+<section class="team" id="team">
+  <div class="section-num">10 / 团队</div>
+  <h2 class="section-title">步步为赢 — <br><em>七人</em>，七种<span style="color:var(--orange);font-style:normal">视角</span>。</h2>
+  <p class="section-lead cjk-lead">从问卷设计到现场蹲点，从代码原型到世界咖啡迭代 — 这份报告背后，是一个由七龙珠组成的咨询小组。</p>
+
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="id">212207154</div>
+      <h4>林晓雨</h4>
+      <div class="role">项目经理 · PM</div>
+      <p>统筹计划、HTML设计、MVP 小程序设计与终版整合（C/B 双端切换）。</p>
+    </div>
+    <div class="team-card">
+      <div class="id">212317409</div>
+      <h4>郭墨甄</h4>
+      <div class="role">访谈专员 · 选题主笔</div>
+      <p>SDEC 痛点诊断、SMART 目标制定、反思与局限性分析。文案工作主笔。</p>
+    </div>
+    <div class="team-card">
+      <div class="id">212317310</div>
+      <h4>黄文婷</h4>
+      <div class="role">大众点评 · 数据分析/div>
+      <p>大众点评平台数据采集调研 展板制作 世界咖啡记录</p>
+    </div>
+    <div class="team-card">
+      <div class="id">212317330</div>
+      <h4>潘梓茵</h4>
+      <div class="role">抖音数据 · 数据分析</div>
+      <p> 抖音平台数据采集调研 小程序功能二次优化设计</p>
+    </div>
+    <div class="team-card">
+      <div class="id">212317344</div>
+      <h4>张悦</h4>
+      <div class="role">小红书数据·数智方案落地</div>
+      <p>红书平台数据采集调研 小程序功能二次优化设计</p>
+    </div>
+    <div class="team-card">
+      <div class="id">212317428</div>
+      <h4>彭佳雯</h4>
+      <div class="role">技术支持 现场调研采集数据</div>
+      <p>体验同类小程序 记录功能亮点  </p>
+    </div>
+    <div class="team-card">
+      <div class="id">212317432</div>
+      <h4>邢佳怡</h4>
+      <div class="role">现场调研数据采集 技术支持</div>
+      <p>体验同类小程序 记录功能亮点</p>
+    </div>
+    <div class="team-card" style="background:linear-gradient(135deg,rgba(255,107,53,.1),rgba(91,76,219,.1));border-color:rgba(255,107,53,.3)">
+      <div class="id">2026 · MAY</div>
+      <h4 style="color:var(--orange)">Acknowledgement</h4>
+      <div class="role">致谢</div>
+      <p>感谢同学们在世界咖啡研讨中的中肯建议。感谢老师的深度指导。感谢老自，老己。</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ====================== FOOTER ====================== -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      Hand <em>in</em><br>House.
+    </div>
+    <div class="footer-meta">
+      <div>数智企业服务</div>
+      <div style="margin-top:6px">课程汇报</div>
+      <div style="margin-top:6px;color:var(--orange)">2026.05.13</div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 步步为赢 · 数智咨询团队 · 2026</span>
+    <span>滴爱歪 · Hand in House · 福州东街口</span>
+    <span>Designed with serif, restraint & data.</span>
+  </div>
+</footer>
+
+<script>
+// Progress bar
+const bar=document.getElementById('progressBar');
+const railLinks=document.querySelectorAll('.rail a');
+const sections=document.querySelectorAll('section[id]');
+
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  const pct=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100;
+  bar.style.width=pct+'%';
+
+  // active section
+  let cur='hero';
+  sections.forEach(s=>{
+    const r=s.getBoundingClientRect();
+    if(r.top<=200 && r.bottom>=200){cur=s.id}
+  });
+  railLinks.forEach(a=>{
+    a.classList.toggle('active',a.getAttribute('href')==='#'+cur);
+  });
+});
+
+// Smooth fade-in observer
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.style.opacity='1';
+      e.target.style.transform='translateY(0)';
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:0.08,rootMargin:'0px 0px -60px 0px'});
+
+document.querySelectorAll('.exec-card, .method-card, .platform-section, .field-block, .sdec-cell, .smart-letter, .target-col, .module-item, .dim-card, .mvp-screen, .insight-item, .compare-col, .impact-metric, .team-card').forEach(el=>{
+  el.style.opacity='0';
+  el.style.transform='translateY(20px)';
+  el.style.transition='opacity .7s ease, transform .7s ease';
+  io.observe(el);
+});
+</script>
+</body>
+</html>
